@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Seduo</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <nav>
+      <div class="logo">Seduo</div>
+      <ul class="nav-links">
+        <li><a href="#about">O nás</a></li>
+        <li><a href="#courses">Kurzy</a></li>
+        <li><a href="#contact">Kontakt</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Vzdelávaj sa online</h1>
+      <p>Objavuj stovky kurzov a rozvíjaj svoje zručnosti kedykoľvek a kdekoľvek.</p>
+      <a href="#courses" class="btn">Preskúmať kurzy</a>
+    </div>
+  </section>
+
+  <section id="about" class="about">
+    <div class="container">
+      <h2>O nás</h2>
+      <p>Seduo je moderná e-learningová platforma, ktorá ti pomôže rozvíjať profesionálne aj osobné zručnosti. Naši lektori sú odborníci z praxe, ktorí ti odovzdajú skutočné poznatky.</p>
+      <div class="stats">
+        <div class="stat">
+          <span class="stat-number">500+</span>
+          <span class="stat-label">Kurzov</span>
+        </div>
+        <div class="stat">
+          <span class="stat-number">50 000+</span>
+          <span class="stat-label">Študentov</span>
+        </div>
+        <div class="stat">
+          <span class="stat-number">200+</span>
+          <span class="stat-label">Lektorov</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="courses" class="courses">
+    <div class="container">
+      <h2>Populárne kurzy</h2>
+      <div class="course-grid">
+        <div class="course-card">
+          <div class="course-icon">💻</div>
+          <h3>Programovanie</h3>
+          <p>Python, JavaScript, React a ďalšie moderné technológie.</p>
+          <a href="#" class="btn-outline">Zobraziť kurzy</a>
+        </div>
+        <div class="course-card">
+          <div class="course-icon">📊</div>
+          <h3>Marketing</h3>
+          <p>Digitálny marketing, SEO, sociálne siete a analytika.</p>
+          <a href="#" class="btn-outline">Zobraziť kurzy</a>
+        </div>
+        <div class="course-card">
+          <div class="course-icon">🎨</div>
+          <h3>Dizajn</h3>
+          <p>UI/UX dizajn, grafika a tvorba vizuálneho obsahu.</p>
+          <a href="#" class="btn-outline">Zobraziť kurzy</a>
+        </div>
+        <div class="course-card">
+          <div class="course-icon">📈</div>
+          <h3>Biznis</h3>
+          <p>Manažment, finančná gramotnosť a podnikanie.</p>
+          <a href="#" class="btn-outline">Zobraziť kurzy</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="container">
+      <h2>Kontakt</h2>
+      <form id="contact-form">
+        <div class="form-group">
+          <label for="name">Meno</label>
+          <input type="text" id="name" placeholder="Vaše meno" required>
+        </div>
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" placeholder="vas@email.com" required>
+        </div>
+        <div class="form-group">
+          <label for="message">Správa</label>
+          <textarea id="message" rows="5" placeholder="Napíšte nám..." required></textarea>
+        </div>
+        <button type="submit" class="btn">Odoslať správu</button>
+      </form>
+      <div id="form-success" class="form-success hidden">Správa bola úspešne odoslaná!</div>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 Seduo. Všetky práva vyhradené.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
