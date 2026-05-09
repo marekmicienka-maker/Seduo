@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Slovníček – Seduo</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="vocab.css">
+</head>
+<body class="vocab-body">
+
+  <header>
+    <nav>
+      <a href="index.html" class="logo">Seduo</a>
+      <div class="vocab-tabs">
+        <button class="vocab-tab active" data-tab="words">Moje slovíčka</button>
+        <button class="vocab-tab" data-tab="study">Učit se</button>
+        <button class="vocab-tab" data-tab="stats">Statistiky</button>
+      </div>
+      <a href="index.html" class="btn-back">← Zpět</a>
+    </nav>
+  </header>
+
+  <!-- ── WORDS PANEL ─────────────────────────────────────────────────── -->
+  <section id="tab-words" class="vocab-panel">
+    <div class="container">
+
+      <div class="panel-header">
+        <h2>Moje slovíčka</h2>
+        <button class="btn vbtn-primary" id="btn-add-word">+ Přidat slovíčko</button>
+      </div>
+
+      <div id="add-word-form" class="add-form hidden">
+        <h3>Nové slovíčko</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="input-word">Slovíčko <span class="req">*</span></label>
+            <input type="text" id="input-word" placeholder="např. resilience" autocomplete="off">
+          </div>
+          <div class="form-group">
+            <label for="input-translation">Překlad / Význam <span class="req">*</span></label>
+            <input type="text" id="input-translation" placeholder="např. odolnost" autocomplete="off">
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="input-sentence">Příkladová věta <span class="opt">(nepovinné)</span></label>
+          <input type="text" id="input-sentence"
+            placeholder="např. She showed great resilience after the setback." autocomplete="off">
+        </div>
+        <div class="form-group">
+          <label for="input-language">Jazyk slovíčka</label>
+          <select id="input-language">
+            <option value="en">Angličtina (EN)</option>
+            <option value="de">Němčina (DE)</option>
+            <option value="fr">Francouzština (FR)</option>
+            <option value="es">Španělština (ES)</option>
+            <option value="it">Italština (IT)</option>
+            <option value="other">Jiný jazyk</option>
+          </select>
+        </div>
+        <div class="form-actions">
+          <button class="btn vbtn-ghost" id="btn-cancel-add">Zrušit</button>
+          <button class="btn vbtn-primary" id="btn-save-word">Uložit slovíčko</button>
+        </div>
+      </div>
+
+      <div id="words-toolbar" class="words-toolbar hidden">
+        <input type="text" id="search-words" placeholder="Hledat slovíčka…" class="search-input">
+        <span id="words-count" class="words-count"></span>
+      </div>
+
+      <div id="words-list" class="words-list"></div>
+
+      <div id="empty-state" class="empty-state hidden">
+        <div class="empty-icon">📚</div>
+        <h3>Zatím žádná slovíčka</h3>
+        <p>Přidejte první slovíčko a začněte se učit!</p>
+        <button class="btn vbtn-primary" id="btn-add-first">Přidat první slovíčko</button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ── STUDY PANEL ─────────────────────────────────────────────────── -->
+  <section id="tab-study" class="vocab-panel hidden">
+    <div class="container">
+
+      <div id="study-overview">
+        <h2>Učení</h2>
+        <p class="section-subtitle" id="due-summary"></p>
+
+        <div class="mode-grid">
+          <div class="mode-card selected" data-mode="flashcard">
+            <div class="mode-icon">🃏</div>
+            <h3>Kartičky</h3>
+            <p>Uvidíš slovíčko, otočíš kartičku a odkryješ překlad. Pak sám ohodnotíš, jak dobře jsi věděl.</p>
+          </div>
+          <div class="mode-card" data-mode="choice">
+            <div class="mode-icon">🎯</div>
+            <h3>Výběr z možností</h3>
+            <p>Vyber správný překlad ze čtyř nabídnutých možností. Potřebuješ alespoň 4 slovíčka.</p>
+          </div>
+          <div class="mode-card" data-mode="typing">
+            <div class="mode-icon">⌨️</div>
+            <h3>Psaní</h3>
+            <p>Napiš překlad slovíčka z paměti. Nejefektivnější způsob učení.</p>
+          </div>
+        </div>
+
+        <div class="scope-row">
+          <label class="radio-label">
+            <input type="radio" name="scope" value="due" checked>
+            Jen k opakování (<span id="due-count">0</span>)
+          </label>
+          <label class="radio-label">
+            <input type="radio" name="scope" value="all">
+            Všechna slovíčka (<span id="all-count">0</span>)
+          </label>
+        </div>
+
+        <div class="start-row">
+          <button class="btn vbtn-primary btn-large" id="btn-start-study" disabled>
+            Začít učení
+          </button>
+        </div>
+      </div>
+
+      <!-- Quiz area (hidden until quiz starts) -->
+      <div id="quiz-area" class="hidden">
+
+        <div class="quiz-header">
+          <button class="btn-text-action" id="btn-end-quiz">✕ Ukončit</button>
+          <div class="quiz-progress-wrap">
+            <div class="quiz-progress-track">
+              <div id="quiz-progress-fill" class="quiz-progress-fill"></div>
+            </div>
+            <span id="quiz-counter" class="quiz-counter">1 / 10</span>
+          </div>
+        </div>
+
+        <!-- FLASHCARD -->
+        <div id="mode-flashcard" class="quiz-mode hidden">
+          <div class="flashcard" id="fc-card">
+            <div id="fc-front" class="fc-face">
+              <div class="fc-lang" id="fc-lang"></div>
+              <div class="fc-word" id="fc-word"></div>
+              <div class="fc-hint">Klikni pro zobrazení překladu</div>
+            </div>
+            <div id="fc-back" class="fc-face hidden">
+              <div class="fc-translation" id="fc-translation"></div>
+              <div class="fc-sentence hidden" id="fc-sentence"></div>
+            </div>
+          </div>
+          <div id="fc-ratings" class="rating-row hidden">
+            <button class="rate-btn rate-forgot" data-quality="0">Nevěděl jsem</button>
+            <button class="rate-btn rate-hard"   data-quality="3">Těžké</button>
+            <button class="rate-btn rate-good"   data-quality="4">Zvládl jsem</button>
+            <button class="rate-btn rate-easy"   data-quality="5">Snadné ✓</button>
+          </div>
+        </div>
+
+        <!-- MULTIPLE CHOICE -->
+        <div id="mode-choice" class="quiz-mode hidden">
+          <div class="quiz-card">
+            <div class="quiz-q">
+              <span class="qz-lang" id="ch-lang"></span>
+              <div class="qz-prompt">Co znamená:</div>
+              <div class="qz-word" id="ch-word"></div>
+              <div class="qz-sentence hidden" id="ch-sentence"></div>
+            </div>
+            <div id="choice-options" class="choice-grid"></div>
+          </div>
+        </div>
+
+        <!-- TYPING -->
+        <div id="mode-typing" class="quiz-mode hidden">
+          <div class="quiz-card">
+            <div class="quiz-q">
+              <span class="qz-lang" id="ty-lang"></span>
+              <div class="qz-prompt">Přelož:</div>
+              <div class="qz-word" id="ty-word"></div>
+              <div class="qz-sentence hidden" id="ty-sentence"></div>
+            </div>
+            <div class="typing-area">
+              <input type="text" id="ty-input" placeholder="Zadej překlad…"
+                autocomplete="off" autocorrect="off" spellcheck="false">
+              <button class="btn vbtn-primary" id="ty-submit">Zkontrolovat</button>
+            </div>
+            <div id="ty-result" class="ty-result hidden">
+              <div class="ty-msg"></div>
+              <div class="ty-correct"></div>
+              <div class="ty-actions">
+                <button class="ty-rate-btn rate-btn rate-forgot" data-quality="0">Nevěděl jsem</button>
+                <button class="ty-rate-btn rate-btn rate-good"   data-quality="4">Zvládl jsem</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- DONE -->
+        <div id="quiz-done" class="quiz-done hidden">
+          <div class="done-emoji">🎉</div>
+          <h2>Skvělá práce!</h2>
+          <p id="done-summary"></p>
+          <div class="done-stats">
+            <div class="done-stat">
+              <div class="done-num green" id="done-correct">0</div>
+              <div class="done-lbl">Správně</div>
+            </div>
+            <div class="done-stat">
+              <div class="done-num red" id="done-wrong">0</div>
+              <div class="done-lbl">Chybně</div>
+            </div>
+          </div>
+          <button class="btn vbtn-primary" id="btn-done">Zpět na přehled</button>
+        </div>
+
+      </div><!-- /quiz-area -->
+    </div>
+  </section>
+
+  <!-- ── STATS PANEL ──────────────────────────────────────────────────── -->
+  <section id="tab-stats" class="vocab-panel hidden">
+    <div class="container">
+      <h2>Statistiky</h2>
+      <div id="stats-content"></div>
+    </div>
+  </section>
+
+  <script src="vocab.js"></script>
+</body>
+</html>
