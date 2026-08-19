@@ -1,0 +1,555 @@
+<title>Přijímačky Praha 2026/27</title>
+<meta name="description" content="Přehled pražských obchodních akademií a hotelových škol – počty přijímaných pro 2026/27 a bodové hranice z přijímaček.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Hanken+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+  :root{
+    --ground:#F1F2EF;
+    --surface:#FFFFFF;
+    --surface-2:#FAFBF9;
+    --ink:#18212E;
+    --muted:#5C6672;
+    --faint:#8A9099;
+    --border:#E2E4DF;
+    --border-strong:#CDD1C9;
+    --oa:#1D5C4F;          /* obchodní akademie – teal-green */
+    --oa-soft:#E4EFEB;
+    --hotel:#A85A2C;        /* hotelové školy – copper */
+    --hotel-soft:#F5E8DC;
+    --admin:#4A4A82;        /* veřejnosprávní */
+    --admin-soft:#E8E7F3;
+    --verified:#2E7D5B;
+    --verified-soft:#E4F0E9;
+    --unknown:#94722A;
+    --unknown-soft:#F3EBD6;
+    --shadow:0 1px 2px rgba(24,33,46,.05),0 8px 24px -12px rgba(24,33,46,.18);
+    --radius:14px;
+  }
+  :root:not([data-theme="light"]){
+    @media (prefers-color-scheme: dark){
+      --ground:#12161C;
+      --surface:#1A1F27;
+      --surface-2:#161B22;
+      --ink:#E9ECE8;
+      --muted:#A2AAB3;
+      --faint:#767E88;
+      --border:#2A313A;
+      --border-strong:#3A424D;
+      --oa:#5FBFA6;
+      --oa-soft:#173029;
+      --hotel:#D9945F;
+      --hotel-soft:#33231729;
+      --hotel-soft:#2E2117;
+      --admin:#9C9BE0;
+      --admin-soft:#20203A;
+      --verified:#5CC091;
+      --verified-soft:#16281F;
+      --unknown:#D9B65E;
+      --unknown-soft:#2C2513;
+      --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px -14px rgba(0,0,0,.6);
+    }
+  }
+  :root[data-theme="dark"]{
+    --ground:#12161C;
+    --surface:#1A1F27;
+    --surface-2:#161B22;
+    --ink:#E9ECE8;
+    --muted:#A2AAB3;
+    --faint:#767E88;
+    --border:#2A313A;
+    --border-strong:#3A424D;
+    --oa:#5FBFA6;
+    --oa-soft:#173029;
+    --hotel:#D9945F;
+    --hotel-soft:#2E2117;
+    --admin:#9C9BE0;
+    --admin-soft:#20203A;
+    --verified:#5CC091;
+    --verified-soft:#16281F;
+    --unknown:#D9B65E;
+    --unknown-soft:#2C2513;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px -14px rgba(0,0,0,.6);
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--ground);
+    color:var(--ink);
+    font-family:"Hanken Grotesk",system-ui,-apple-system,sans-serif;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+    font-size:16px;
+  }
+  .wrap{max-width:1160px;margin:0 auto;padding:0 22px}
+
+  /* ---------- Header ---------- */
+  header.top{
+    padding:56px 0 30px;
+    border-bottom:1px solid var(--border);
+    background:
+      radial-gradient(120% 140% at 100% 0%, color-mix(in srgb,var(--oa) 9%,transparent) 0%, transparent 55%),
+      var(--ground);
+  }
+  .eyebrow{
+    font-family:"IBM Plex Mono",monospace;
+    font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--oa);font-weight:500;margin-bottom:16px;
+    display:flex;align-items:center;gap:10px;
+  }
+  .eyebrow::before{content:"";width:26px;height:1px;background:var(--oa)}
+  h1{
+    font-family:"Fraunces",serif;
+    font-weight:600;
+    font-size:clamp(2.1rem,5vw,3.5rem);
+    line-height:1.02;
+    letter-spacing:-.015em;
+    text-wrap:balance;
+    max-width:16ch;
+  }
+  h1 em{font-style:italic;color:var(--oa)}
+  .lede{
+    margin-top:18px;max-width:60ch;color:var(--muted);
+    font-size:1.06rem;
+  }
+  .meta-row{
+    margin-top:26px;display:flex;flex-wrap:wrap;gap:26px;
+  }
+  .meta-row .m{display:flex;flex-direction:column;gap:2px}
+  .meta-row .m b{
+    font-family:"IBM Plex Mono",monospace;font-size:1.5rem;font-weight:600;
+    font-variant-numeric:tabular-nums;color:var(--ink);
+  }
+  .meta-row .m span{font-size:.8rem;color:var(--faint);text-transform:uppercase;letter-spacing:.05em}
+
+  /* ---------- Data notice ---------- */
+  .notice{
+    margin:24px 0 0;
+    background:var(--unknown-soft);
+    border:1px solid color-mix(in srgb,var(--unknown) 35%,transparent);
+    border-radius:12px;padding:16px 18px;
+    display:flex;gap:14px;align-items:flex-start;
+    font-size:.92rem;color:var(--ink);
+  }
+  .notice .ic{flex-shrink:0;font-size:1.1rem;line-height:1.3}
+  .notice b{color:var(--unknown)}
+
+  /* ---------- Controls ---------- */
+  .controls{
+    position:sticky;top:0;z-index:20;
+    background:color-mix(in srgb,var(--ground) 86%,transparent);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--border);
+    padding:14px 0;margin-top:34px;
+  }
+  .controls-inner{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+  .filters{display:flex;gap:8px;flex-wrap:wrap}
+  .chip-btn{
+    font-family:inherit;font-size:.88rem;font-weight:500;
+    border:1px solid var(--border-strong);background:var(--surface);
+    color:var(--muted);padding:8px 15px;border-radius:999px;cursor:pointer;
+    transition:.16s;display:inline-flex;align-items:center;gap:7px;
+  }
+  .chip-btn:hover{border-color:var(--ink);color:var(--ink)}
+  .chip-btn .dot{width:9px;height:9px;border-radius:50%}
+  .chip-btn[data-f="oa"] .dot{background:var(--oa)}
+  .chip-btn[data-f="hotel"] .dot{background:var(--hotel)}
+  .chip-btn[data-f="admin"] .dot{background:var(--admin)}
+  .chip-btn.active{background:var(--ink);color:var(--ground);border-color:var(--ink)}
+  .chip-btn.active .dot{outline:2px solid var(--ground)}
+  .search{
+    border:1px solid var(--border-strong);background:var(--surface);
+    border-radius:999px;padding:8px 15px;display:flex;align-items:center;gap:8px;
+    min-width:200px;
+  }
+  .search input{border:0;background:transparent;color:var(--ink);font-family:inherit;font-size:.9rem;width:100%;outline:none}
+  .search svg{flex-shrink:0;color:var(--faint)}
+
+  /* ---------- Grid ---------- */
+  main{padding:30px 0 20px}
+  .grid{
+    display:grid;gap:20px;
+    grid-template-columns:repeat(auto-fill,minmax(340px,1fr));
+  }
+  .card{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+    overflow:hidden;
+    display:flex;flex-direction:column;
+    transition:transform .18s ease,box-shadow .18s ease;
+  }
+  .card:hover{transform:translateY(-3px);box-shadow:0 4px 8px rgba(24,33,46,.08),0 18px 40px -18px rgba(24,33,46,.3)}
+  .card .stripe{height:5px;width:100%}
+  .card[data-type="oa"] .stripe{background:var(--oa)}
+  .card[data-type="hotel"] .stripe{background:var(--hotel)}
+  .card[data-type="admin"] .stripe{background:var(--admin)}
+  .card-body{padding:20px 20px 8px;display:flex;flex-direction:column;gap:14px;flex:1}
+  .card-head{display:flex;flex-direction:column;gap:8px}
+  .type-tag{
+    align-self:flex-start;font-family:"IBM Plex Mono",monospace;
+    font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;font-weight:500;
+    padding:4px 9px;border-radius:6px;
+  }
+  .card[data-type="oa"] .type-tag{background:var(--oa-soft);color:var(--oa)}
+  .card[data-type="hotel"] .type-tag{background:var(--hotel-soft);color:var(--hotel)}
+  .card[data-type="admin"] .type-tag{background:var(--admin-soft);color:var(--admin)}
+  .card h3{
+    font-family:"Fraunces",serif;font-weight:600;font-size:1.22rem;line-height:1.15;
+    letter-spacing:-.01em;text-wrap:balance;
+  }
+  .addr{font-size:.85rem;color:var(--muted);display:flex;align-items:center;gap:6px}
+  .addr svg{flex-shrink:0;color:var(--faint)}
+  .obory{display:flex;flex-wrap:wrap;gap:6px}
+  .obory span{
+    font-size:.75rem;background:var(--surface-2);border:1px solid var(--border);
+    color:var(--muted);padding:3px 8px;border-radius:6px;
+  }
+
+  /* stat blocks */
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:2px}
+  .stat{
+    background:var(--surface-2);border:1px solid var(--border);
+    border-radius:10px;padding:12px 13px;display:flex;flex-direction:column;gap:3px;
+  }
+  .stat .lbl{
+    font-size:.68rem;text-transform:uppercase;letter-spacing:.06em;color:var(--faint);
+    font-weight:600;display:flex;align-items:center;gap:5px;
+  }
+  .stat .val{
+    font-family:"IBM Plex Mono",monospace;font-weight:600;
+    font-size:1.5rem;line-height:1.1;font-variant-numeric:tabular-nums;color:var(--ink);
+  }
+  .stat .val.small{font-size:.98rem;font-weight:500;line-height:1.25}
+  .stat .sub{font-size:.72rem;color:var(--muted);line-height:1.3}
+  .badge{
+    align-self:flex-start;font-family:"IBM Plex Mono",monospace;font-size:.6rem;
+    letter-spacing:.05em;text-transform:uppercase;padding:2px 6px;border-radius:5px;font-weight:600;
+    margin-top:3px;
+  }
+  .badge.ok{background:var(--verified-soft);color:var(--verified)}
+  .badge.no{background:var(--unknown-soft);color:var(--unknown)}
+  .badge.old{background:var(--surface-2);color:var(--faint);border:1px solid var(--border)}
+
+  .card-foot{
+    border-top:1px solid var(--border);margin-top:auto;
+    padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:10px;
+  }
+  .card-foot a{
+    color:var(--oa);text-decoration:none;font-weight:600;font-size:.85rem;
+    display:inline-flex;align-items:center;gap:5px;
+  }
+  .card[data-type="hotel"] .card-foot a{color:var(--hotel)}
+  .card[data-type="admin"] .card-foot a{color:var(--admin)}
+  .card-foot a:hover{text-decoration:underline}
+  .src{font-size:.72rem;color:var(--faint)}
+
+  .empty{text-align:center;color:var(--muted);padding:60px 20px;font-size:1rem}
+
+  /* ---------- Method / legend ---------- */
+  .method{
+    margin:24px 0 60px;background:var(--surface);border:1px solid var(--border);
+    border-radius:var(--radius);padding:26px 24px;box-shadow:var(--shadow);
+  }
+  .method h2{
+    font-family:"Fraunces",serif;font-weight:600;font-size:1.4rem;margin-bottom:14px;letter-spacing:-.01em;
+  }
+  .method-grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:6px}
+  .method-grid h4{font-size:.9rem;margin-bottom:5px;display:flex;align-items:center;gap:7px}
+  .method-grid p{font-size:.88rem;color:var(--muted)}
+  .method-grid .b{width:11px;height:11px;border-radius:3px;flex-shrink:0}
+  .legend-badges{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}
+  .method ul{margin:10px 0 0 2px;list-style:none;display:flex;flex-direction:column;gap:9px}
+  .method li{font-size:.9rem;color:var(--muted);padding-left:20px;position:relative}
+  .method li::before{content:"→";position:absolute;left:0;color:var(--oa);font-weight:600}
+  .method a{color:var(--oa);font-weight:600}
+  .callouts{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+  .callout{
+    font-size:.86rem;background:var(--surface-2);border:1px solid var(--border);
+    border-left:3px solid var(--hotel);border-radius:8px;padding:11px 14px;color:var(--muted);
+  }
+  .callout b{color:var(--ink)}
+
+  footer{border-top:1px solid var(--border);padding:26px 0;color:var(--faint);font-size:.82rem}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between}
+
+  /* theme toggle */
+  .theme-toggle{
+    border:1px solid var(--border-strong);background:var(--surface);color:var(--muted);
+    width:38px;height:38px;border-radius:999px;cursor:pointer;font-size:1rem;
+    display:inline-flex;align-items:center;justify-content:center;transition:.16s;flex-shrink:0;
+  }
+  .theme-toggle:hover{border-color:var(--ink);color:var(--ink)}
+
+  @media (max-width:560px){
+    header.top{padding:40px 0 24px}
+    .stats{grid-template-columns:1fr 1fr}
+    .meta-row{gap:18px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none!important;scroll-behavior:auto}
+    .card:hover{transform:none}
+  }
+  :focus-visible{outline:2px solid var(--oa);outline-offset:2px;border-radius:4px}
+</style>
+
+<header class="top">
+  <div class="wrap">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:16px">
+      <div class="eyebrow">Praha · přijímací řízení 2026/27</div>
+      <button class="theme-toggle" id="themeBtn" aria-label="Přepnout světlý/tmavý režim" title="Světlý / tmavý režim">◑</button>
+    </div>
+    <h1>Obchodní akademie &amp; <em>hotelové školy</em> v Praze</h1>
+    <p class="lede">Přehled středních škol s ekonomickým, obchodním a hotelovým zaměřením. U každé školy najdeš, <b>kolik žáků přijímá pro školní rok 2026/27</b> a jaká byla <b>minimální bodová hranice z přijímaček</b> — pokud ji škola zveřejnila.</p>
+
+    <div class="meta-row">
+      <div class="m"><b id="statCount">0</b><span>škol v přehledu</span></div>
+      <div class="m"><b id="statOA">0</b><span>obchodních akademií</span></div>
+      <div class="m"><b id="statHotel">0</b><span>hotelových škol</span></div>
+      <div class="m"><b>2026/27</b><span>školní rok</span></div>
+    </div>
+
+    <div class="notice">
+      <span class="ic">⚠️</span>
+      <div><b>Poznámka k datům.</b> Počty přijímaných jsou ověřené z veřejných zdrojů (weby škol, atlasskolstvi.cz, infoabsolvent.cz). <b>Bodové hranice</b> si stanovuje každá škola sama a zveřejňuje je až po vyhlášení výsledků (květen–červen) v jednotlivých PDF „Výsledky přijímacího řízení" — centrální rejstřík neexistuje. Kde přesné číslo veřejně není, je to poctivě označeno jako <b>nezveřejněno</b>. Žádný údaj není smyšlený. Před podáním přihlášky si čísla ověř přímo na webu školy.</div>
+    </div>
+  </div>
+</header>
+
+<div class="controls">
+  <div class="wrap controls-inner">
+    <div class="filters" id="filters">
+      <button class="chip-btn active" data-f="all">Vše</button>
+      <button class="chip-btn" data-f="oa"><span class="dot"></span>Obchodní akademie</button>
+      <button class="chip-btn" data-f="hotel"><span class="dot"></span>Hotelové školy</button>
+      <button class="chip-btn" data-f="admin"><span class="dot"></span>Veřejná správa</button>
+    </div>
+    <label class="search">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      <input type="search" id="search" placeholder="Hledat školu, obor, čtvrť…" aria-label="Hledat">
+    </label>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="empty" hidden>Žádná škola neodpovídá filtru.</div>
+
+    <section class="method">
+      <h2>Jak číst čísla a odkud pocházejí</h2>
+      <div class="legend-badges">
+        <span class="badge ok">ověřeno</span>
+        <span class="badge old">starší údaj</span>
+        <span class="badge no">nezveřejněno</span>
+      </div>
+      <div class="method-grid">
+        <div>
+          <h4><span class="b" style="background:var(--oa)"></span>Počet přijímaných</h4>
+          <p>Kolik žáků škola otevírá do 1. ročníků pro 2026/27 (součet oborů/tříd). „Ověřeno" = dohledáno z konkrétního zdroje. Rozdělení do oborů se u části škol nepodařilo přesně zjistit.</p>
+        </div>
+        <div>
+          <h4><span class="b" style="background:var(--hotel)"></span>Bodová hranice</h4>
+          <p>Body posledního přijatého uchazeče z jednotné přijímací zkoušky (Cermat: ČJ + M, max. 100 b.). Školní část (prospěch) může tvořit max. 40 % hodnocení. Zveřejňuje se až po vyhlášení výsledků.</p>
+        </div>
+        <div>
+          <h4><span class="b" style="background:var(--unknown)"></span>Co víme obecně (2025)</h4>
+          <p>Dle agregátoru to-das.cz byla u některých pražských OA hranice kolem <b>60/100 bodů</b>. Praha má dlouhodobě nejnižší úspěšnost uchazečů v 1. kole v ČR (~84 %).</p>
+        </div>
+      </div>
+
+      <div class="callouts">
+        <div class="callout"><b>Kde najít živé bodové hranice po vyhlášení:</b> na webu každé školy v PDF „Výsledky přijímacího řízení" (sloupec „Body celkem" u posledního přijatého), případně na portálech data.cermat.cz, infoabsolvent.cz, atlasskolstvi.cz a prijimacky-onlinekurzy.cz.</div>
+        <div class="callout"><b>Dvě časté záměny:</b> slavná „Hotelová škola + VOŠ hotelnictví a turismu" je v <b>Poděbradech</b> (Středočeský kraj), ne v Praze. „SČMSD Praha" sídlí v <b>Klánovicích</b>, ne na Klíčově.</div>
+      </div>
+      <ul>
+        <li>Data ověřena k srpnu 2026 z veřejně dostupných zdrojů; přesnost čísel se v čase mění — před přihláškou ověř na webu školy.</li>
+      </ul>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Přehled pražských OA a hotelových škol · školní rok 2026/27</span>
+    <span>Zdroje: weby škol · atlasskolstvi.cz · infoabsolvent.cz · to-das.cz · shs.cz</span>
+  </div>
+</footer>
+
+<script>
+const SCHOOLS = [
+  {
+    type:"oa", name:"Obchodní akademie Kubelíkova",
+    addr:"Kubelíkova 37, Praha 3 – Vinohrady",
+    obory:["Obchodní akademie 63-41-M/02","Sportovní management (OA)","Ekonomické lyceum 78-42-M/02","Lyceum 78-42-M/08"],
+    intake:"120", intakeSub:"60 OA sport. management + 30 OA + 30 EL", intakeBadge:"ok",
+    cutoff:"nezveřejněno", cutoffSmall:true, cutoffSub:"škola hodnotí i prospěch ze ZŠ", cutoffBadge:"no",
+    web:"oa-kubelikova.cz", url:"https://www.oa-kubelikova.cz", src:"atlasskolstvi · infoabsolvent"
+  },
+  {
+    type:"oa", name:"Obchodní akademie Vinohradská",
+    addr:"Vinohradská 38, Praha 2 – Vinohrady",
+    obory:["Obchodní akademie 63-41-M/02","Ekonomické lyceum 78-42-M/02"],
+    intake:"nezveřejněno", intakeSmall:true, intakeSub:"přihlášky do 26. 2. 2026", intakeBadge:"no",
+    cutoff:"nezveřejněno", cutoffSmall:true, cutoffSub:"", cutoffBadge:"no",
+    web:"oavin.cz", url:"https://www.oavin.cz", src:"infoabsolvent · ČŠI"
+  },
+  {
+    type:"oa", name:"Obchodní akademie Dušní",
+    addr:"Dušní, Praha 1 – Staré Město",
+    obory:["Obchodní akademie 63-41-M/02","Ekonomické lyceum 78-42-M/02","IT v ekonomice 18-20-M/01"],
+    intake:"~30+", intakeSmall:true, intakeSub:"obor IT = 1 třída / 30; celek nedohledán", intakeBadge:"old",
+    cutoff:"nezveřejněno", cutoffSmall:true, cutoffSub:"patří k nejnáročnějším (obtížnost 9/10)", cutoffBadge:"no",
+    web:"oadusni.cz", url:"https://www.oadusni.cz", src:"oadusni · doucse"
+  },
+  {
+    type:"oa", name:"Obchodní akademie Heroldovy sady",
+    addr:"Heroldovy sady 1, Praha 10 – Vršovice",
+    obory:["Obchodní akademie 63-41-M/02","Ekonomické lyceum 78-42-M/02","Lyceum 78-42-M/08"],
+    intake:"120", intakeSub:"výrazný převis poptávky", intakeBadge:"ok",
+    cutoff:"nezveřejněno", cutoffSmall:true, cutoffSub:"", cutoffBadge:"no",
+    web:"heroldovysady.cz", url:"https://www.heroldovysady.cz", src:"atlasskolstvi · schooldata"
+  },
+  {
+    type:"oa", name:"Obchodní akademie Hovorčovická",
+    addr:"Hovorčovická 1281, Praha 8 – Kobylisy",
+    obory:["Obchodní akademie 63-41-M/02","(dle části zdrojů i Cestovní ruch / EL)"],
+    intake:"nezveřejněno", intakeSmall:true, intakeSub:"protichůdné údaje; přihlášky 1.–20. 2. 2026", intakeBadge:"no",
+    cutoff:"nezveřejněno", cutoffSmall:true, cutoffSub:"", cutoffBadge:"no",
+    web:"cao8.cz", url:"https://www.cao8.cz", src:"cao8 · infoabsolvent"
+  },
+  {
+    type:"oa", name:"Českoslovanská akademie obchodní (Resslova 5)",
+    addr:"Resslova 5, Praha 2 – Nové Město",
+    obory:["Obchodní akademie 63-41-M/02 (část předmětů v AJ)","Ekonomika a podnikání 63-41-M/01","Podnikání – nástavba 64-41-L/51"],
+    intake:"~112", intakeSub:"90 OA + 22 Ekonomika a podnikání (+20 nástavba)", intakeBadge:"ok",
+    cutoff:"nezveřejněno", cutoffSmall:true, cutoffSub:"kritéria v PDF na webu školy", cutoffBadge:"no",
+    web:"cao.cz", url:"https://www.cao.cz", src:"atlasskolstvi · cao.cz"
+  },
+  {
+    type:"oa", name:"Obchodní akademie a Gymnázium Bubeneč",
+    addr:"Krupkovo náměstí 4, Praha 6 – Bubeneč",
+    obory:["Obchodní akademie 63-41-M/02","Ekonomické lyceum 78-42-M/02","Gymnázium 79-41-K/41"],
+    intake:"~120", intakeSub:"starší údaj 2022: 60 OA + 60 EL; 2026 nedohledáno", intakeBadge:"old",
+    cutoff:"nezveřejněno", cutoffSmall:true, cutoffSub:"", cutoffBadge:"no",
+    web:"oabubenec.cz", url:"https://www.oabubenec.cz", src:"atlasskolstvi · infoabsolvent"
+  },
+  {
+    type:"hotel", name:"Hotelová škola Vršovická (SHS)",
+    addr:"Vršovická 43, Praha 10 – Vršovice",
+    obory:["Hotelnictví 65-42-M/01","Cestovní ruch 65-42-M/02"],
+    intake:"min. 150", intakeSub:"otevírá 5 tříd 1. ročníku denního studia", intakeBadge:"ok",
+    cutoff:"≤ 10 b. = nepřijat", cutoffSmall:true, cutoffSub:"max. 140 b. (JPZ M 50 + ČJ + prospěch 2×20); vyřazen, kdo má ≤10 b. z ČJ nebo M", cutoffBadge:"ok",
+    web:"shs.cz", url:"https://www.shs.cz", src:"shs.cz – kritéria 2026/27"
+  },
+  {
+    type:"hotel", name:"Hotelová škola a Gymnázium Radlická",
+    addr:"Radlická, Praha 5 – Smíchov",
+    obory:["Hotelnictví 65-42-M/01","Cestovní ruch 65-42-M/02","Lyceum 78-42-M/08","Gymnázium 79-41-K/41"],
+    intake:"nezveřejněno", intakeSmall:true, intakeSub:"JPZ 10. 4. a 13. 4. 2026", intakeBadge:"no",
+    cutoff:"nezveřejněno", cutoffSmall:true, cutoffSub:"osamostatněno od Smíchovské SPŠ", cutoffBadge:"no",
+    web:"hs-radlicka.cz", url:"https://www.hs-radlicka.cz", src:"hs-radlicka · infoabsolvent"
+  },
+  {
+    type:"hotel", name:"SŠ hotelnictví a gastronomie SČMSD Praha",
+    addr:"Slavětínská 82, Praha 9 – Klánovice",
+    obory:["Hotelnictví 65-42-M/01","Cestovní ruch 65-42-M/02","Gastronomie 65-41-L/01","Kuchař-číšník / Cukrář (H)"],
+    intake:"nezveřejněno", intakeSmall:true, intakeSub:"v době rešerše probíhalo 2. kolo", intakeBadge:"no",
+    cutoff:"nezveřejněno", cutoffSmall:true, cutoffSub:"soukromá; denní i dálková forma", cutoffBadge:"no",
+    web:"hotelova-skola.cz", url:"https://www.hotelova-skola.cz", src:"infoabsolvent · atlasskolstvi"
+  },
+  {
+    type:"admin", name:"ŠKOLA EU Praha (SOŠ pro administrativu EU)",
+    addr:"Lipí 1911, Praha 9 – Černý Most",
+    obory:["Veřejnosprávní činnost 68-43-M/01","Gymnázium 79-41-K/41","Zaměření: právo, diplomacie, HR, bankovnictví, média"],
+    intake:"210", intakeSub:"7 tříd; podáno 755 přihlášek", intakeBadge:"ok",
+    cutoff:"nezveřejněno", cutoffSmall:true, cutoffSub:"soukromá; obor veřejné správy, ne hotelnictví", cutoffBadge:"no",
+    web:"skolaeupraha.cz", url:"https://www.skolaeupraha.cz", src:"skolaeupraha · stredniskoly"
+  }
+];
+
+const TYPE_LABEL={oa:"Obchodní akademie",hotel:"Hotelová škola",admin:"Veřejná správa"};
+const pinSvg='<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>';
+const linkSvg='<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M7 7h10v10"/></svg>';
+const usersSvg='<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13A4 4 0 0 1 16 11"/></svg>';
+const targetSvg='<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg>';
+
+const grid=document.getElementById('grid');
+const emptyEl=document.getElementById('empty');
+let activeFilter="all", query="";
+
+function badgeHtml(b){
+  if(b==="ok") return '<span class="badge ok">ověřeno</span>';
+  if(b==="old") return '<span class="badge old">starší údaj</span>';
+  return '<span class="badge no">nezveřejněno</span>';
+}
+
+function cardHtml(s){
+  return `<article class="card" data-type="${s.type}">
+    <div class="stripe"></div>
+    <div class="card-body">
+      <div class="card-head">
+        <span class="type-tag">${TYPE_LABEL[s.type]}</span>
+        <h3>${s.name}</h3>
+        <div class="addr">${pinSvg}<span>${s.addr}</span></div>
+      </div>
+      <div class="obory">${s.obory.map(o=>`<span>${o}</span>`).join("")}</div>
+      <div class="stats">
+        <div class="stat">
+          <span class="lbl">${usersSvg} Přijímají 2026/27</span>
+          <span class="val ${s.intakeSmall?'small':''}">${s.intake}</span>
+          ${s.intakeSub?`<span class="sub">${s.intakeSub}</span>`:""}
+          ${badgeHtml(s.intakeBadge)}
+        </div>
+        <div class="stat">
+          <span class="lbl">${targetSvg} Min. body z přijímaček</span>
+          <span class="val ${s.cutoffSmall?'small':''}">${s.cutoff}</span>
+          ${s.cutoffSub?`<span class="sub">${s.cutoffSub}</span>`:""}
+          ${badgeHtml(s.cutoffBadge)}
+        </div>
+      </div>
+    </div>
+    <div class="card-foot">
+      <a href="${s.url}" target="_blank" rel="noopener">${s.web} ${linkSvg}</a>
+      <span class="src">${s.src}</span>
+    </div>
+  </article>`;
+}
+
+function render(){
+  const q=query.trim().toLowerCase();
+  const list=SCHOOLS.filter(s=>{
+    const okType=activeFilter==="all"||s.type===activeFilter;
+    const hay=(s.name+" "+s.addr+" "+s.obory.join(" ")+" "+TYPE_LABEL[s.type]).toLowerCase();
+    const okQ=!q||hay.includes(q);
+    return okType&&okQ;
+  });
+  grid.innerHTML=list.map(cardHtml).join("");
+  emptyEl.hidden=list.length>0;
+}
+
+document.getElementById('statCount').textContent=SCHOOLS.length;
+document.getElementById('statOA').textContent=SCHOOLS.filter(s=>s.type==="oa").length;
+document.getElementById('statHotel').textContent=SCHOOLS.filter(s=>s.type==="hotel").length;
+
+document.getElementById('filters').addEventListener('click',e=>{
+  const btn=e.target.closest('.chip-btn'); if(!btn)return;
+  document.querySelectorAll('.chip-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active'); activeFilter=btn.dataset.f; render();
+});
+document.getElementById('search').addEventListener('input',e=>{query=e.target.value;render();});
+
+// theme toggle: cycles system -> light -> dark
+const root=document.documentElement;
+const btn=document.getElementById('themeBtn');
+btn.addEventListener('click',()=>{
+  const cur=root.getAttribute('data-theme');
+  const next=cur==="light"?"dark":cur==="dark"?null:"light";
+  if(next)root.setAttribute('data-theme',next);else root.removeAttribute('data-theme');
+  btn.textContent=next==="light"?"☀":next==="dark"?"☾":"◑";
+});
+
+render();
+</script>
