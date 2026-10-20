@@ -1,0 +1,588 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Backstage</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: sidebar nav + main column + right rail of numbers; dark violet panels like the reference */
+:root{
+  --bg:#13121a; --panel:#1c1b25; --panel2:#23222f; --line:#2c2b3a;
+  --fg:#f1effa; --muted:#9996b0; --accent:#6a3fe0; --accent2:#3d1f94; --accent-soft:rgba(124,86,240,.18);
+  --good:#2fd47f; --warn:#ffb54a; --bad:#ff5d6c; --card-fg:#fff;
+  --font-d:'Outfit','Segoe UI',system-ui,sans-serif; --font-b:'Plus Jakarta Sans','Segoe UI',system-ui,sans-serif;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]){
+  --bg:#eeecf6; --panel:#fff; --panel2:#f5f3fc; --line:#e0dcf0; --fg:#1b1830; --muted:#6b6785;
+  --accent-soft:rgba(106,63,224,.12); --good:#12a85e; --warn:#c77a05; --bad:#d8334a; color-scheme:light}}
+:root[data-theme="light"]{
+  --bg:#eeecf6; --panel:#fff; --panel2:#f5f3fc; --line:#e0dcf0; --fg:#1b1830; --muted:#6b6785;
+  --accent-soft:rgba(106,63,224,.12); --good:#12a85e; --warn:#c77a05; --bad:#d8334a; color-scheme:light}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--font-b);font-size:14px;line-height:1.45;
+  padding-block:20px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+button,input,select{font:inherit;color:inherit}
+h1,h2,h3{font-family:var(--font-d);margin:0;font-weight:600;text-wrap:balance}
+.app{max-width:1500px;margin:0 auto;display:grid;grid-template-columns:240px minmax(0,1fr);background:var(--panel);
+  border:1px solid var(--line);border-radius:28px;overflow:hidden;min-height:calc(100vh - 40px)}
+.side{padding:28px 18px;display:flex;flex-direction:column;gap:6px;border-right:1px solid var(--line);background:var(--panel)}
+.brand{display:flex;align-items:center;gap:10px;min-height:44px;margin-bottom:30px;padding:0 10px;position:relative;top:8px;font-family:var(--font-d);font-weight:700;font-size:20px}
+.brand i{width:30px;height:30px;border-radius:10px;background:linear-gradient(135deg,#8a5cff,#3d1f94);display:grid;place-items:center}
+.nav{display:flex;flex-direction:column;gap:4px}
+.nav button{display:flex;align-items:center;gap:12px;padding:11px 16px;border:0;border-radius:999px;background:none;color:var(--muted);cursor:pointer;text-align:left;font-weight:500;font-size:15px}
+.nav button:hover{color:var(--fg);background:var(--panel2)}
+.nav button[aria-current="page"]{background:linear-gradient(90deg,#5b30cf,#3d1f94);color:#fff;font-weight:600}
+.nav .cnt{margin-left:auto;font-size:12px;background:var(--accent-soft);color:var(--fg);padding:1px 8px;border-radius:99px}
+.nav button[aria-current="page"] .cnt{background:rgba(255,255,255,.2)}
+.nav-sep{height:1px;background:var(--line);margin:10px 8px}
+.promo{margin-top:auto;border-radius:22px;padding:18px;color:#fff;background:linear-gradient(150deg,#5b30cf,#33197d)}
+.promo small{opacity:.8;display:block}.promo b{font-family:var(--font-d);font-size:22px;display:block;margin:2px 0 6px}
+.promo p{margin:0;font-size:12px;opacity:.85}
+svg.i{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+.main{padding:28px 30px 34px;min-width:0;background:var(--bg)}
+.top{display:flex;align-items:center;gap:16px;margin-bottom:22px;flex-wrap:wrap}
+.top h1{font-size:30px;margin-right:auto}
+.search{display:flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:8px 16px;color:var(--muted);min-width:0}
+.search input{background:none;border:0;outline:0;width:180px;min-width:0}
+.pill-user{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#a98bff,#5b30cf);display:grid;place-items:center;font-weight:700;color:#fff;font-family:var(--font-d)}
+.addfab{width:44px;height:44px;border:0;border-radius:50%;display:grid;place-items:center;color:#fff;cursor:pointer;background:linear-gradient(135deg,#5b30cf,#3d1f94);flex:none}
+.addfab:hover{filter:brightness(1.15)}.addfab:focus-visible{outline:2px solid #a98bff;outline-offset:2px}.addfab[disabled]{opacity:.5;cursor:not-allowed}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:22px;align-items:start}
+.col{display:flex;flex-direction:column;gap:22px;min-width:0}
+.card{background:var(--panel);border-radius:24px;padding:24px;border:1px solid var(--line);min-width:0}
+.card-h{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.card-h h2{font-size:20px}
+.link{background:none;border:0;color:var(--muted);cursor:pointer;font-size:13px;padding:4px 8px;border-radius:8px}
+.link:hover{color:var(--fg);background:var(--panel2)}
+.link[aria-pressed="true"]{color:var(--fg);background:var(--accent-soft)}
+.link:focus-visible{outline:2px solid #a98bff;outline-offset:2px}
+
+.stats{display:flex;flex-wrap:wrap;gap:12px 36px;align-items:baseline}
+.stat b{font-family:var(--font-d);font-size:28px;font-weight:600;font-variant-numeric:tabular-nums}
+.stat span{display:block;color:var(--muted);font-size:12px}
+.stat.g b{color:var(--good)}.stat.w b{color:var(--warn)}
+
+.task{display:grid;grid-template-columns:44px minmax(0,1fr) auto auto;gap:14px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.task:first-of-type{border-top:0}
+.task[data-open]{cursor:pointer}.task[data-open]:hover .t{color:#b9a4ff}
+.ico{width:44px;height:44px;border-radius:14px;background:var(--panel2);display:grid;place-items:center;color:#b9a4ff}
+.task .t{font-weight:600;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.task .s{color:var(--muted);font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ico.day{font-family:var(--font-d);font-weight:600;font-size:17px;color:var(--fg)}
+.task[class*="f-"] .ico.day{background:var(--panel2);color:var(--fg)}
+.fw{color:var(--c);font-weight:600}
+.tags{display:grid;grid-template-columns:104px 170px;gap:8px;align-items:center}.tags{grid-column:4}.tags .tag{justify-self:start}.tags .tag:last-child{justify-self:end}
+@media (max-width:860px){.tags{grid-column:3}}
+.fcell{width:104px}
+.tag{font-size:12px;padding:3px 10px;border-radius:99px;background:var(--accent-soft);white-space:nowrap}
+.tag.done{background:rgba(47,212,127,.16);color:var(--good)}
+.steps{display:flex;gap:3px}.steps i{width:14px;height:6px;border-radius:3px;background:var(--line)}
+.steps i.on{background:#8a5cff}.steps i.cur{background:var(--warn)}.steps.full i{background:var(--good)}
+.btn{border:0;border-radius:12px;padding:8px 14px;background:var(--accent-soft);cursor:pointer;font-weight:600;font-size:13px;white-space:nowrap}
+.btn:hover{background:var(--accent)}.btn:hover{color:#fff}
+.btn.ghost{background:none;border:1px solid var(--line)}
+.btn.danger{color:var(--bad)}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.btn:focus-visible,.nav button:focus-visible,.pcard:focus-visible,.add:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #a98bff;outline-offset:2px}
+
+.people{display:flex;gap:16px;flex-wrap:wrap}
+.person{display:flex;flex-direction:column;align-items:center;gap:6px;width:78px;text-align:center}
+.av{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-family:var(--font-d);font-weight:600;font-size:18px;color:#fff}
+.person span{font-size:12px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+
+.bank{border-radius:24px;padding:24px;color:var(--card-fg);background:linear-gradient(150deg,#6234d6 0%,#3a1c8c 100%);position:relative;overflow:hidden}
+.bank:after{content:"";position:absolute;right:-60px;top:-60px;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,.07)}
+.bank .row{display:flex;justify-content:space-between;align-items:center;font-size:14px;opacity:.9}
+.bank .big{font-family:var(--font-d);font-size:38px;font-weight:600;margin:14px 0 4px;font-variant-numeric:tabular-nums}
+.bank small{opacity:.8}
+.bar-row{margin-top:14px}.bar-row .l{display:flex;justify-content:space-between;font-size:13px;margin-bottom:5px}
+.bar-row .l b{font-variant-numeric:tabular-nums;font-weight:600}
+.bar{height:8px;border-radius:99px;background:var(--panel2);overflow:hidden}.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#8a5cff,#5b30cf)}
+.sum{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-top:1px solid var(--line);margin-top:18px;padding-top:14px}
+.sum span{font-weight:600}.sum b{font-family:var(--font-d);font-size:16px;font-weight:700;font-variant-numeric:tabular-nums}
+.kv{display:flex;justify-content:space-between;padding:9px 0;border-top:1px solid var(--line)}
+.kv:first-of-type{border-top:0}.kv{font-size:13px;padding:7px 0}.kv span{color:var(--muted)}.kv b{font-weight:400;font-size:13px;font-variant-numeric:tabular-nums}
+.add{width:100%;border:0;border-radius:20px;padding:18px;font-family:var(--font-d);font-weight:600;font-size:19px;color:#fff;cursor:pointer;background:linear-gradient(90deg,#5b30cf,#3d1f94)}
+.add:hover{filter:brightness(1.12)}
+
+.calbar{display:flex;align-items:center;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.caltitle{margin-right:auto;font-size:24px}.caltitle::first-letter{text-transform:uppercase}
+.calbar .btn{min-width:42px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-bottom:14px;font-size:12.5px;color:var(--muted)}
+.legend span{display:flex;align-items:center;gap:6px}.legend i,.cev i{width:8px;height:8px;border-radius:50%;background:var(--c);flex:none}
+.f-kurz{--c:#3d5fe0}.f-mikrokurz{--c:#d83d73}.f-webinar{--c:#1fa2e8}.f-akademie{--c:#e04747}.f-podcast{--c:#6a38e8}.f-serie{--c:#b23fd1}
+.tag.fmt{background:var(--c);color:#fff;display:inline-flex;align-items:center;gap:6px}.tag.fmt svg{width:14px;height:14px}
+.nav button[class*="f-"] svg{color:var(--c)}.nav button[aria-current="page"] svg{color:#fff}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.cwd{background:var(--panel2);padding:8px;font-size:12px;color:var(--muted);text-align:center}
+.cd{background:var(--panel);min-height:108px;padding:6px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.cd>b{font-size:12px;font-weight:600;color:var(--muted);width:22px;height:22px;display:grid;place-items:center}
+.cd.out{background:var(--bg)}.cd.out>b{opacity:.5}
+.cd.today>b{background:#5b30cf;color:#fff;border-radius:99px}
+.cev{display:flex;align-items:center;gap:6px;border:0;border-radius:8px;padding:4px 7px;background:color-mix(in srgb,var(--c) 20%,transparent);cursor:pointer;text-align:left;font-size:12px;min-width:0;max-width:100%}
+.cev:hover{background:color-mix(in srgb,var(--c) 38%,transparent)}
+.cev span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cev.dn{opacity:.6}
+.agenda{display:none;margin-top:16px}
+@media (max-width:700px){.cd{min-height:54px;padding:4px}.cev span{display:none}.cev{padding:4px;width:fit-content}.agenda{display:block}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.chip{border:1px solid var(--line);background:var(--panel);border-radius:99px;padding:6px 14px;cursor:pointer;font-size:13px;color:var(--muted)}
+.chip[aria-pressed="true"]{background:var(--accent-soft);color:var(--fg);border-color:#8a5cff}
+.pgrid{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:10px 24px}
+.task.lrow{grid-template-columns:44px minmax(0,1fr) 70px 130px 160px}
+.lmeta{display:contents}.lmeta .pc-i{justify-self:end}.task.lrow>.tag{justify-self:end}
+@container (max-width:780px){
+ .task.lrow{grid-template-columns:44px minmax(0,1fr) auto;row-gap:2px}
+ .task.lrow>.ico{grid-row:1/3}
+ .task.lrow>div[role="button"]{grid-column:2;grid-row:1}
+ .task.lrow>.lmeta{display:flex;grid-column:2;grid-row:2;gap:18px;align-items:center;padding-top:2px}
+ .task.lrow>.tag{grid-column:3;grid-row:1/3;align-self:center}
+ .lmeta .pc-i.disk:empty{display:none}
+}
+.card{container-type:inline-size}
+@container (max-width:700px){.tags{grid-template-columns:auto;justify-items:end;gap:4px}.tags .tag{justify-self:end}}
+.pcard{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:14px 22px;cursor:pointer;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) 105px 250px 200px;gap:18px;align-items:center;text-align:left;min-width:0}
+.pc-c{display:flex;flex-direction:column;gap:6px;min-width:0;align-items:flex-start}
+.pc-f{font-size:12px;color:var(--muted)}
+.pc-i{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:13px;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis;text-decoration:none}
+.pc-i svg{width:16px;height:16px;color:#a98bff}
+.pc-i.cost{font-variant-numeric:tabular-nums}
+.pc-i.disk{min-width:58px}
+.pc-i.disk:hover{color:var(--fg)}
+.tag.gar{margin-left:8px;font-size:11.5px;font-weight:500;vertical-align:1px}
+.ld{display:inline-flex;align-items:center;gap:5px;vertical-align:bottom}.ld svg{width:14px;height:14px}
+.pgrid{container-type:inline-size}
+.pc-s,.pc-m{flex-direction:row;align-items:center;gap:12px;flex-wrap:nowrap}
+.pcard h3{line-height:1.1}
+@container (max-width:640px){.pc-s,.pc-m{flex-wrap:wrap}}
+@container (max-width:1000px){.pcard{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px 16px;padding-block:18px}.pcard>.pc-c:first-child{grid-column:1/-1}}
+@container (max-width:640px){.pcard{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container (max-width:340px){.pcard{grid-template-columns:minmax(0,1fr)}}
+.pcard:hover{border-color:#8a5cff}
+.pcard h3{font-size:17px;line-height:1.25}
+.pcard .meta{display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--muted);font-size:12.5px}
+.pcard .cost{font-family:var(--font-d);font-size:18px;font-variant-numeric:tabular-nums}
+.empty{border:1px dashed var(--line);border-radius:22px;padding:40px 20px;text-align:center;color:var(--muted)}
+.empty b{display:block;color:var(--fg);font-family:var(--font-d);font-size:18px;margin-bottom:6px}
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:860px}
+th,td{padding:12px 10px;text-align:left;border-top:1px solid var(--line);white-space:nowrap}
+th{color:var(--muted);font-weight:500;font-size:12px;border-top:0}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+tr.click{cursor:pointer}tr.click:hover td{background:var(--panel2)}
+tfoot td{font-weight:700;font-family:var(--font-d)}
+.fin4{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:10px;margin-bottom:22px}
+.fin4 .card{padding:14px 16px}
+@media (min-width:900px){.fin4{grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}.fin4 .card{padding:12px 9px}.fin4 .card b{font-size:15.5px;font-weight:600;white-space:nowrap;margin-top:3px}.fin4 .card span{font-size:12.5px}}
+.f-all{--c:#8a5cff}
+.fin4 button.card{font:inherit;color:inherit;text-align:center;cursor:pointer;display:block;container-type:normal}
+.fin4 button.card:hover{border-color:var(--c)}.fin4 button.card[aria-pressed="true"]{border-color:var(--c);box-shadow:inset 0 0 0 1px var(--c);background:color-mix(in srgb,var(--c) 14%,var(--panel))}
+.fin4 button.card:focus-visible{outline:2px solid #a98bff;outline-offset:2px}.fin4 b{font-family:var(--font-d);font-size:15px;display:block;font-variant-numeric:tabular-nums}.fin4 span{color:var(--muted);font-size:12.5px}
+.rate{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+textarea{font:inherit;color:inherit;resize:vertical;line-height:1.5}
+input,select,textarea{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;width:100%;min-width:0}
+.rate input{width:90px}
+
+.ov{position:fixed;inset:0;background:rgba(5,4,12,.65);display:grid;place-items:center;padding:16px;z-index:10;overflow-y:auto}
+.modal{background:var(--panel);border:1px solid var(--line);border-radius:26px;width:min(980px,100%);padding:26px 30px;margin:auto}
+.modal h2{font-size:24px}
+.mh{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px;flex-wrap:wrap}
+.mb{display:flex;gap:8px;margin-left:auto}
+.f{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 18px}
+.f .pair2{display:flex;gap:12px;min-width:0}.f .pair2 label{flex:1 1 0}.f .pair2 #lc_ml{flex:1.2 1 0}.f .swcell{min-width:0}.f .swcell>div{display:flex;flex-direction:column}.f .narrow{max-width:110px}.f .gap3{display:block}
+@media (max-width:760px){.f{grid-template-columns:repeat(2,minmax(0,1fr))}.f .gap3{display:none}}
+.f label{display:flex;flex-direction:column;gap:6px;font-size:12.5px;color:var(--muted);min-width:0}
+.f .full{grid-column:1/-1}
+.f .pair{display:grid;grid-template-columns:1fr 84px;gap:8px}
+.f .sec{grid-column:1/-1;font-family:var(--font-d);color:var(--fg);font-size:15px;margin-top:6px}
+.acts{display:flex;gap:10px;justify-content:flex-end;margin-top:22px;flex-wrap:wrap}
+.acts .sp{margin-right:auto}
+.btn.pri{background:linear-gradient(90deg,#5b30cf,#3d1f94);color:#fff}
+.hint{font-size:12px;color:var(--muted)}
+.steppick{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-block:18px}
+.steppick button{border:1px solid var(--line);background:var(--panel2);border-radius:99px;padding:6px 12px;cursor:pointer;font-size:12.5px;white-space:nowrap}
+.steppick button[aria-pressed="true"]{background:#5b30cf;color:#fff;border-color:#5b30cf}
+.note{color:var(--muted);font-size:12px;margin-top:14px}
+
+@media (max-width:1100px){.grid{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:860px){
+  .app{grid-template-columns:minmax(0,1fr);border-radius:20px}
+  .side{border-right:0;border-bottom:1px solid var(--line);padding:16px}
+  .brand{padding-bottom:10px}.promo,.nav-sep{display:none}
+  .nav{flex-direction:row;overflow-x:auto;padding-bottom:4px}.nav button{flex:none;padding:9px 14px}
+  .main{padding:20px 16px 26px}.top h1{font-size:24px}
+  .task{grid-template-columns:44px minmax(0,1fr) auto}.task .steps{display:none}
+  .f{grid-template-columns:minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:no-preference){.pcard,.btn,.add{transition:filter .15s,border-color .15s,background .15s}}
+</style>
+
+<div class="app" id="app"><aside class="side" id="side"></aside><main class="main" id="main"></main></div>
+<div id="modal"></div>
+
+<script>
+/* Lokální úložiště (localStorage) nahrazuje Claude databázi. Data jsou uložená v prohlížeči. */
+(function(){
+const KEY='backstage-v1',SEED={"60ri83wp0mmjxx0yfv9b": {"commission": null, "createdAt": 1792443016179, "driveUrl": "", "format": "podcast", "garant": "Marek", "launchDate": "2026-12-02", "lecturer": "Tomáš Halík", "lecturerCur": "CZK", "lecturerFee": 5000, "lecturerPO": "", "name": "Dělám co můžu", "note": "", "serieType": "", "stepsDone": 1, "studioCur": "CZK", "studioFee": 13000, "studioPO": "", "totalCzk": 18000, "totalManual": false}, "7c5353t0ry0deacr279c": {"commission": null, "createdAt": 1792440415240, "driveUrl": "https://drive.google.com/drive/u/3/folders/1H0jE4d_PyFNvftYA2krpzV52ZAgoe7YQ", "format": "kurz", "garant": "Marek", "launchDate": "2026-11-10", "lecturer": "Linda Štucbartová", "lecturerCur": "CZK", "lecturerFee": 0, "lecturerPO": "", "name": "Moderní sebeobrana", "note": "", "serieType": "", "stepsDone": 4, "studioCur": "CZK", "studioFee": 0, "studioPO": "", "totalCzk": 0, "totalManual": false}, "se2i6daoa1ansc0kd6f4": {"commission": null, "createdAt": 1792444413376, "draft": true, "driveUrl": "", "format": "kurz", "garant": "", "launchDate": "", "lecturer": "Jana Jáčová", "lecturerCur": "CZK", "lecturerFee": 0, "lecturerPO": "", "microLessons": null, "name": "Finance 2027", "note": "", "serieType": "", "stepsDone": 0, "studioCur": "CZK", "studioFee": 0, "studioPO": "", "totalCzk": 0, "totalManual": false}, "6ajs30bnaafc7wlklqkt": {"commission": null, "createdAt": 1792442817725, "driveUrl": "", "format": "kurz", "garant": "Marek", "launchDate": "2026-11-30", "lecturer": "Karel Pošíval", "lecturerCur": "CZK", "lecturerFee": 0, "lecturerPO": "", "name": "Maxikurz vyjednávání", "note": "", "serieType": "", "stepsDone": 4, "studioCur": "CZK", "studioFee": 0, "studioPO": "", "totalCzk": 0, "totalManual": false}, "sj2a2ei71c5bieum81ce": {"commission": null, "createdAt": 1792442380031, "driveUrl": "", "format": "kurz", "garant": "Lucie", "launchDate": "2026-11-24", "lecturer": "Sněžana Duricová", "lecturerCur": "CZK", "lecturerFee": 0, "lecturerPO": "", "name": "Porady", "note": "", "serieType": "", "stepsDone": 4, "studioCur": "CZK", "studioFee": 0, "studioPO": "", "totalCzk": 0, "totalManual": false}, "6dsayyxh75suzz383ryh": {"commission": null, "createdAt": 1792444333093, "draft": true, "driveUrl": "", "format": "kurz", "garant": "", "launchDate": "", "lecturer": "Lukáš Hána", "lecturerCur": "CZK", "lecturerFee": 0, "lecturerPO": "", "microLessons": null, "name": "Kritické myšlení", "note": "", "serieType": "", "stepsDone": 0, "studioCur": "CZK", "studioFee": 0, "studioPO": "", "totalCzk": 0, "totalManual": false}, "iux3cwvaajdpctrtnrfr": {"commission": null, "createdAt": 1792444772924, "draft": false, "driveUrl": "", "format": "mikrokurz", "garant": "Marek", "launchDate": "2026-12-31", "lecturer": "Daniel Šmid", "lecturerCur": "CZK", "lecturerFee": 0, "lecturerPO": "", "microLessons": 4, "name": "Moderní etiketa", "note": "", "serieType": "", "stepsDone": 0, "studioCur": "CZK", "studioFee": 0, "studioPO": "", "totalCzk": 0, "totalManual": false}, "y0dm9qsnuu6ved52wm7a": {"commission": 5, "createdAt": 1792436138769, "draft": false, "driveUrl": "https://drive.google.com/drive/u/3/folders/1p0kMwRNlNgvEaVClTt8Dxzc0zrNRDEV3", "format": "kurz", "garant": "Marek", "launchDate": "2026-10-27", "lecturer": "Daniel Gamrot", "lecturerCur": "CZK", "lecturerFee": 60000, "lecturerPO": "", "microLessons": null, "name": "Vibecoding pro každého", "note": "", "serieType": "", "stepsDone": 5, "studioCur": "CZK", "studioFee": 0, "studioPO": "", "totalCzk": 60000, "totalManual": false}, "k4dh22280idbw5kwsnfl": {"commission": null, "createdAt": 1792444305431, "draft": true, "driveUrl": "", "format": "kurz", "garant": "", "launchDate": "", "lecturer": "Jiří Kula", "lecturerCur": "CZK", "lecturerFee": 0, "lecturerPO": "", "microLessons": null, "name": "Průvodce manažerem", "note": "", "serieType": "", "stepsDone": 0, "studioCur": "CZK", "studioFee": 0, "studioPO": "", "totalCzk": 0, "totalManual": false}, "9xj2lpzsv66005qaqeqy": {"commission": null, "createdAt": 1792443868551, "driveUrl": "", "format": "mikrokurz", "garant": "Lucie", "launchDate": "2026-11-30", "lecturer": "Petr Sucháček", "lecturerCur": "CZK", "lecturerFee": 0, "lecturerPO": "", "microLessons": 6, "name": "Nenásilná komunikace", "note": "", "serieType": "", "stepsDone": 0, "studioCur": "CZK", "studioFee": 0, "studioPO": "", "totalCzk": 0, "totalManual": false}, "42so2hdsak09lrbjf39u": {"commission": null, "createdAt": 1792437968784, "driveUrl": "", "format": "kurz", "garant": "Lucie", "launchDate": "2026-10-21", "lecturer": "Jan Ženatý", "lecturerCur": "CZK", "lecturerFee": 0, "lecturerPO": "", "name": "Sebokoučování", "note": "", "stepsDone": 4, "studioCur": "CZK", "studioFee": 0, "studioPO": "", "totalCzk": 0, "totalManual": false}, "demo6": {"commission": null, "createdAt": 1780012800000, "driveUrl": "", "format": "akademie", "garant": "Lucie", "launchDate": "2026-10-21", "lecturer": "Jan Ženatý", "lecturerCur": "CZK", "lecturerFee": 60000, "lecturerPO": "", "name": "Akademie mentální odolnosti", "note": "", "serieType": "", "stepsDone": 6, "studioCur": "CZK", "studioFee": 0, "studioPO": "", "totalCzk": 60000, "totalManual": false}, "owz0wec77xqvldm02rx6": {"commission": null, "createdAt": 1792437993458, "draft": false, "driveUrl": "", "format": "kurz", "garant": "Marek", "launchDate": "2026-10-31", "lecturer": "Peter Strcula", "lecturerCur": "CZK", "lecturerFee": 0, "lecturerPO": "", "microLessons": null, "name": "Moderní sales 3", "note": "", "serieType": "", "stepsDone": 5, "studioCur": "CZK", "studioFee": 0, "studioPO": "", "totalCzk": 0, "totalManual": false}, "n7t7mr90gd6mty253aak": {"commission": null, "createdAt": 1792443688284, "driveUrl": "", "format": "kurz", "garant": "Lucie", "launchDate": "2026-12-15", "lecturer": "Marek Bakoš", "lecturerCur": "CZK", "lecturerFee": 0, "lecturerPO": "", "name": "Štěstí v práci", "note": "", "serieType": "", "stepsDone": 2, "studioCur": "CZK", "studioFee": 0, "studioPO": "", "totalCzk": 0, "totalManual": false}, "demo5": {"commission": null, "createdAt": 1777420800000, "driveUrl": "", "format": "podcast", "garant": "Marek", "launchDate": "2026-11-04", "lecturer": "Lejla Zajac", "lecturerCur": "CZK", "lecturerFee": 5000, "lecturerPO": "PO26CZ1500372", "name": "Menopauza nemusí být tabu", "note": "", "stepsDone": 4, "studioCur": "CZK", "studioFee": 13650, "studioPO": "37020", "totalCzk": 18619, "totalManual": true}, "uziaxqutnpyu2f719gbe": {"commission": null, "createdAt": 1792443150476, "driveUrl": "", "format": "webinar", "garant": "", "launchDate": "2026-12-09", "lecturer": "Martin Szabo", "lecturerCur": "CZK", "lecturerFee": 0, "lecturerPO": "", "name": "HR trendy na SK", "note": "", "serieType": "", "stepsDone": 2, "studioCur": "CZK", "studioFee": 0, "studioPO": "", "totalCzk": 0, "totalManual": false}, "ic9g1d3dmc0ebg4h7qtg": {"commission": null, "createdAt": 1792443082674, "driveUrl": "", "format": "webinar", "garant": "Lucie", "launchDate": "2026-12-15", "lecturer": "Jan Vojtko", "lecturerCur": "CZK", "lecturerFee": 5000, "lecturerPO": "", "name": "Lhostejnost", "note": "", "serieType": "", "stepsDone": 2, "studioCur": "CZK", "studioFee": 0, "studioPO": "", "totalCzk": 5000, "totalManual": false}, "2n7v3t6r5qoproi5aiue": {"commission": null, "createdAt": 1792443616972, "driveUrl": "", "format": "serie", "garant": "Marek", "launchDate": "2026-11-30", "lecturer": "", "lecturerCur": "CZK", "lecturerFee": 0, "lecturerPO": "", "name": "Komunikace v náročné situace", "note": "", "serieType": "Krátká", "stepsDone": 4, "studioCur": "CZK", "studioFee": 0, "studioPO": "", "totalCzk": 0, "totalManual": false}, "demo4": {"commission": 5, "createdAt": 1774742400000, "driveUrl": "", "format": "webinar", "garant": "Marek", "launchDate": "2026-10-27", "lecturer": "Jakub Oliva", "lecturerCur": "CZK", "lecturerFee": 5000, "lecturerPO": "", "name": "Equal Pay", "note": "", "serieType": "", "stepsDone": 2, "studioCur": "CZK", "studioFee": 0, "studioPO": "", "totalCzk": 5000, "totalManual": false}, "fu6zj3cuubg0j9rd5br6": {"commission": null, "createdAt": 1792444397559, "draft": true, "driveUrl": "", "format": "kurz", "garant": "", "launchDate": "", "lecturer": "Martin Vasquez", "lecturerCur": "CZK", "lecturerFee": 0, "lecturerPO": "", "microLessons": null, "name": "Náročné situace v prezentaci", "note": "", "serieType": "", "stepsDone": 0, "studioCur": "CZK", "studioFee": 0, "studioPO": "", "totalCzk": 0, "totalManual": false}, "d2y8e5195tjvkida6kz9": {"commission": null, "createdAt": 1792444478257, "draft": true, "driveUrl": "", "format": "kurz", "garant": "", "launchDate": "", "lecturer": "Marek Štěpán", "lecturerCur": "CZK", "lecturerFee": 0, "lecturerPO": "", "microLessons": null, "name": "Mezikulturní  komunikace", "note": "", "serieType": "", "stepsDone": 0, "studioCur": "CZK", "studioFee": 0, "studioPO": "", "totalCzk": 0, "totalManual": false}, "mbnmkdx7jxqofatfvpzw": {"commission": 5, "createdAt": 1792441559669, "driveUrl": "", "format": "webinar", "garant": "Lucie", "launchDate": "2026-11-30", "lecturer": "Michaela Skopalová", "lecturerCur": "CZK", "lecturerFee": 5000, "lecturerPO": "", "name": "Němčina", "note": "", "serieType": "", "stepsDone": 2, "studioCur": "CZK", "studioFee": 0, "studioPO": "", "totalCzk": 5000, "totalManual": false}, "3ipdam4oshp5ly2wnzej": {"commission": 10, "createdAt": 1792436421169, "driveUrl": "https://drive.google.com/drive/u/3/folders/1rGu0vGMZi-arU0kaC7g2vU3zWeYWIg9x", "format": "mikrokurz", "garant": "Marek", "launchDate": "2026-10-31", "lecturer": "Karel Pošíval", "lecturerCur": "CZK", "lecturerFee": 0, "lecturerPO": "", "microLessons": 6, "name": "Vyjednávání", "note": "", "serieType": "", "stepsDone": 4, "studioCur": "CZK", "studioFee": 0, "studioPO": "", "totalCzk": 0, "totalManual": true}},SET={eur:25};
+let st;try{st=JSON.parse(localStorage.getItem(KEY))}catch(_){}
+if(!st||!st.projects)st={projects:SEED,settings:{main:SET}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(_){}};
+const subs=[];const fire=()=>subs.forEach(f=>f());
+const rid=()=>Math.random().toString(36).slice(2,12)+Date.now().toString(36);
+const mkDoc=(col,id)=>({id,
+ set:async d=>{(st[col]=st[col]||{})[id]=JSON.parse(JSON.stringify(d));save();fire()},
+ update:async d=>{const c=st[col]=st[col]||{};c[id]=Object.assign({},c[id],d);save();fire()},
+ delete:async()=>{if(st[col])delete st[col][id];save();fire()},
+ onSnapshot(ok){const f=()=>ok({id,data:()=>(st[col]||{})[id]});subs.push(f);f();return()=>subs.splice(subs.indexOf(f),1)}});
+const mkCol=(col,ord)=>({
+ doc:id=>mkDoc(col,id||rid()),
+ orderBy:(f,dir)=>mkCol(col,[f,dir]),
+ onSnapshot(ok){const f=()=>{let a=Object.entries(st[col]||{}).map(([id,d])=>({id,data:()=>d}));
+  if(ord){const[k,dir]=ord;a.sort((x,y)=>((x.data()[k]||0)-(y.data()[k]||0))*(dir==='desc'?-1:1))}ok({docs:a})};
+  subs.push(f);f();return()=>subs.splice(subs.indexOf(f),1)}});
+const db={collection:c=>mkCol(c),doc:p=>{const[c,i]=p.split('/');return mkDoc(c,i)}};
+window.claude=window.claude||{};
+window.claude.use=async n=>n==='db'?db:n==='user'?{can:async()=>true}:null;
+})();
+</script>
+<script>
+const FORMATS=[
+ {k:'kurz',pl:'Kurzy',s:'Kurz',sub:'Všechny videokurzy'},
+ {k:'mikrokurz',pl:'Mikrokurzy',s:'Mikrokurz',sub:'Všechny mikrokurzy'},
+ {k:'webinar',pl:'Webináře',s:'Webinář',sub:'Všechny webináře'},
+ {k:'akademie',pl:'Akademie',s:'Akademie',sub:'Všechny akademie'},
+ {k:'podcast',pl:'Podcasty',s:'Podcast',sub:'Všechny podcasty'},
+ {k:'serie',pl:'Série',s:'Série',sub:'Všechny série'}];
+const STEPS=['Kontaktovat lektora','Osnova kurzu','Tvorba scénáře','Natáčení','Postprodukce','Kontrola','Spuštění'];
+const WSTEPS=['Kontaktovat lektora','Osnova kurzu','Příprava','Vysílání','Postprodukce','Kontrola','Spuštění'];
+const stepsOf=p=>p&&p.format==='webinar'?WSTEPS:STEPS;
+const P={
+ dash:'<path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/>',
+ kurz:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z"/>',
+ mikrokurz:'<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M10 9v6l4-3z"/>',
+ webinar:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',
+ akademie:'<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.5V16c3 2.5 9 2.5 12 0v-4.5"/>',
+ podcast:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
+ serie:'<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5M3 17.500l9 5 9-5"/>',
+ fin:'<circle cx="12" cy="12" r="9"/><path d="M14.5 9a3 3 0 0 0-5 1.5c0 3 5 1.5 5 4.500a3 3 0 0 1-5 1.500M12 6.500v1.500M12 16v1.500"/>',
+ proj:'<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+ s0:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+ s1:'<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/>',
+ s2:'<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/>',
+ s3:'<rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 10l6-3v10l-6-3z"/>',
+ s4:'<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4L8.100 15.900M14.500 14.500L20 20M8.100 8.100L12 12"/>',
+ s6:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+ s5:'<path d="M5 15c-1.500 1.500-2 5-2 5s3.500-.5 5-2M14 4c4 0 7 1 7 1s1 3 1 7l-6 6-6-6z"/><circle cx="15" cy="9" r="1.500"/>',
+ cal:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+ chk:'<path d="M5 12l5 5L20 7"/>',
+ search:'<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.300-4.300"/>',
+ link:'<path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/>'
+};
+const ic=n=>'<svg class="i" viewBox="0 0 24 24" aria-hidden="true">'+P[n]+'</svg>';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmtOf=k=>FORMATS.find(f=>f.k===k)||FORMATS[0];
+const nf=new Intl.NumberFormat('cs-CZ',{maximumFractionDigits:0});
+const czk=n=>nf.format(Math.round(n||0))+' Kč';
+const YEAR=new Date().getFullYear();
+const nameTxt=p=>p.name+(p.format==='mikrokurz'&&+p.microLessons>0?' ('+(+p.microLessons)+')':'');
+const who=p=>p.format==='serie'?(p.serieType?p.serieType+' série':''):(p.lecturer||'');
+const NAV=[['dash','Dashboard','dash'],['proj','Projekty','proj'],...FORMATS.map(f=>[f.k,f.pl,f.k]),['draft','Návrhy','s1'],['fin','Finance','fin'],['cal','Kalendář','cal']];
+const GRAD=['#8a5cff,#5b30cf','#ff7a9c,#c83a74','#37c8e0,#2a7fc4','#ffb54a,#d9692a','#2fd47f,#16915a','#c07cff,#7a3fd0'];
+
+const S={all:[],calY:new Date().getFullYear(),calM:new Date().getMonth(),projects:[],rate:25,view:'dash',q:'',status:'all',fmt:'all',canWrite:true,loaded:false,modal:null,confirmDel:false,db:null};
+const projKey=p=>p.id;
+const stepOf=p=>Math.min(p.stepsDone??0,7);
+const active=p=>stepOf(p)<7;
+const SI=['s0','s1','s2','s3','s4','s6','s5'];
+const total=p=>p.totalCzk!=null?p.totalCzk:toCzk(p.lecturerFee,p.lecturerCur)+toCzk(p.studioFee,p.studioCur);
+function toCzk(v,c){v=+v||0;return c==='EUR'?v*S.rate:v}
+function year(p){return p.createdAt?new Date(p.createdAt).getFullYear():YEAR}
+const initials=n=>String(n||'?').split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase()||'?';
+const grad=n=>{let h=0;for(const c of String(n))h=(h*31+c.charCodeAt(0))>>>0;return GRAD[h%GRAD.length]};
+const av=(n,sz)=>`<div class="av" style="background:linear-gradient(135deg,${grad(n)});${sz?`width:${sz}px;height:${sz}px;font-size:${sz/3}px`:''}">${esc(initials(n))}</div>`;
+const stepsBar=p=>{const n=stepOf(p);return `<div class="steps ${n>=7?'full':''}" title="${n>=7?'Spuštěno':esc(stepsOf(p)[n])}">`+STEPS.map((_,i)=>`<i class="${i<n?'on':i===n?'cur':''}"></i>`).join('')+'</div>'};
+const stepTag=p=>p.draft?'<span class="tag">Návrh</span>':stepOf(p)>=7?'<span class="tag done">Spuštěno</span>':`<span class="tag">${esc(stepsOf(p)[stepOf(p)])}</span>`;
+
+const fmtDate=s=>s?new Date(s+'T00:00:00').toLocaleDateString('cs-CZ',{day:'numeric',month:'numeric',year:'numeric'}):'';
+const todayIso=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const late=p=>p.launchDate&&active(p)&&p.launchDate<todayIso();
+const launchTxt=p=>p.launchDate?`<span class="ld" title="Datum spuštění" style="${late(p)?'color:var(--bad)':''}">${ic('cal')}${fmtDate(p.launchDate)}</span>`:'';
+function nextLaunch(){const l=S.projects.filter(p=>p.launchDate&&active(p)).sort((a,b)=>a.launchDate<b.launchDate?-1:1)[0];return l?fmtDate(l.launchDate):'–'}
+
+/* ---------- sidebar ---------- */
+function renderSide(){
+  const cnt=k=>k==='mikrokurz'?S.projects.filter(p=>p.format==='mikrokurz'&&year(p)===YEAR).reduce((a,p)=>a+(+p.microLessons||0),0):k==='draft'?S.all.filter(p=>p.draft).length:k==='proj'?S.projects.length:S.projects.filter(p=>p.format===k).length;
+  document.getElementById('side').innerHTML=`<div class="brand"><i>${ic('s3').replace('class="i"','class="i" style="color:#fff;width:16px;height:16px"')}</i>Backstage</div>
+  <nav class="nav" aria-label="Hlavní menu">${NAV.map(([k,l,i],n)=>
+    (k==='fin'||k==='draft'?'<div class="nav-sep"></div>':'')+
+    `<button data-go="${k}" class="${FORMATS.some(f=>f.k===k)?'f-'+k:''}" ${S.view===k?'aria-current="page"':''}>${ic(i)}${l}${FORMATS.some(f=>f.k===k)||k==='proj'||k==='draft'?`<span class="cnt">${cnt(k)}</span>`:''}</button>`).join('')}</nav>`;
+}
+
+/* ---------- views ---------- */
+function topbar(title){
+  return `<div class="top"><h1>${esc(title)}</h1>
+  <label class="search">${ic('search')}<input id="q" type="search" placeholder="Hledat projekt nebo lektora" value="${esc(S.q)}" aria-label="Hledat"></label>
+  <button class="addfab" data-add aria-label="Přidat nový projekt" title="Přidat nový projekt" ${S.canWrite?'':'disabled'}><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:22px;height:22px;stroke-width:2.6"><path d="M12 5v14M5 12h14"/></svg></button></div>`;
+}
+function sumBy(fn){return S.projects.filter(fn).reduce((a,p)=>a+total(p),0)}
+function right(){
+  const all=sumBy(()=>true);
+  const rows=['kurz','mikrokurz','webinar','akademie','podcast','serie'].map(k=>({f:fmtOf(k),v:sumBy(p=>p.format===k)}));
+  const max=Math.max(1,...rows.map(r=>r.v));
+  const yc=k=>k==='mikrokurz'?S.projects.filter(p=>p.format===k&&year(p)===YEAR).reduce((a,p)=>a+(+p.microLessons||0),0):S.projects.filter(p=>p.format===k&&year(p)===YEAR).length;
+  return `<div class="col">
+   <div class="card"><div class="card-h"><h2>Rok ${YEAR}</h2></div>
+    ${[['kurz','Kurzů'],['mikrokurz','Mikrokurzů'],['webinar','Webinářů'],['akademie','Akademií'],['podcast','Podcastů'],['serie','Sérií']].map(([k,l])=>`<div class="kv"><span>${l}</span><b>${yc(k)}</b></div>`).join('')}
+    <div class="sum"><span>Celkem projektů</span><b>${['kurz','mikrokurz','webinar','akademie','podcast','serie'].reduce((a,k)=>a+yc(k),0)}</b></div></div>
+   <div class="card"><div class="card-h"><h2>Náklady podle formátu</h2></div>
+    ${rows.map(r=>`<div class="kv"><span>${esc(r.f.pl)}</span><b>${czk(r.v)}</b></div>`).join('')}
+    <div class="sum"><span>Celkové náklady</span><b>${czk(all)}</b></div></div></div>`;
+}
+function lecturers(){
+  const m=new Map();S.projects.forEach(p=>{if(p.lecturer){m.set(p.lecturer,(m.get(p.lecturer)||0)+1)}});
+  return [...m.entries()].sort((a,b)=>b[1]-a[1]).slice(0,10);
+}
+function viewDash(){
+  const act=S.projects.filter(active).sort((a,b)=>(a.launchDate||'9999')<(b.launchDate||'9999')?-1:(a.launchDate||'9999')>(b.launchDate||'9999')?1:0);
+  const ym=todayIso().slice(0,7);
+  const month=S.projects.filter(p=>(p.launchDate||'').slice(0,7)===ym).sort((a,b)=>a.launchDate<b.launchDate?-1:1);
+  const shown=S.garant?act.filter(p=>p.garant===S.garant):act;
+  return topbar('Dashboard')+`<div class="grid"><div class="col">
+   <div class="card"><div class="card-h"><h2>Spuštění: ${esc(new Date().toLocaleDateString('cs-CZ',{month:'long',year:'numeric'}))}</h2></div>
+    ${month.length?month.map(launchRow).join(''):emptyBox(S.loaded?'Tento měsíc není naplánované žádné spuštění':'Načítám projekty…',S.loaded?'U projektu vyplň datum spuštění a objeví se tady.':'')}</div>
+   <div class="card"><div class="card-h"><h2>Aktuální úkoly</h2><div style="display:flex;gap:2px;flex-wrap:wrap">${['Marek','Lucie'].map(g=>`<button class="link" data-garant="${g}" aria-pressed="${S.garant===g}">${g}</button>`).join('')}<button class="link" data-garant-all aria-pressed="${!S.garant}">Všechny projekty</button></div></div>
+    ${shown.length?shown.map(taskRow).join(''):emptyBox(S.loaded?(S.garant?'Žádné úkoly pro '+S.garant:'Žádné otevřené úkoly'):'Načítám projekty…',S.loaded?(S.garant?'Klikni znovu na jméno pro zrušení filtru.':'Přidej první projekt tlačítkem vpravo a úkoly se objeví tady.'):'')}</div>  </div>${right()}</div>`;
+}
+function taskRow(p){
+  const n=stepOf(p);
+  return `<div class="task f-${esc(p.format)}" data-open="${esc(p.id)}"><div class="ico">${ic(SI[n])}</div>
+   <div style="min-width:0" role="button" tabindex="0" data-open="${esc(p.id)}"><div class="t">${esc(stepsOf(p)[n])}: ${esc(nameTxt(p))}${p.garant?` <span class="tag gar" title="Garant">${esc(p.garant)}</span>`:''}</div><div class="s">${[`<span class="fw">${esc(fmtOf(p.format).s)}</span>`,who(p)?esc(who(p)):'',p.launchDate?launchTxt(p):''].filter(Boolean).join(' · ')}</div></div>
+   <button class="btn" data-adv="${esc(p.id)}" ${S.canWrite?'':'disabled'}>Hotovo</button></div>`;
+}
+function launchRow(p){
+  return `<div class="task f-${esc(p.format)}" data-open="${esc(p.id)}"><div class="ico day" title="${esc(fmtDate(p.launchDate))}">${+p.launchDate.slice(8,10)}.</div>
+   <div style="min-width:0" role="button" tabindex="0" data-open="${esc(p.id)}"><div class="t">${esc(nameTxt(p))}${p.garant?` <span class="tag gar" title="Garant">${esc(p.garant)}</span>`:''}</div>
+   <div class="s">${who(p)?esc(who(p)):'&nbsp;'}</div></div><div class="tags"><span class="tag fmt f-${esc(p.format)}" title="Formát">${ic(p.format)}${esc(fmtOf(p.format).s)}</span>${stepTag(p)}</div></div>`;
+}
+function viewCal(){
+  const y=S.calY,m=S.calM,pad=n=>String(n).padStart(2,'0');
+  const first=new Date(y,m,1),lead=(first.getDay()+6)%7,dim=new Date(y,m+1,0).getDate();
+  const weeks=Math.ceil((lead+dim)/7),today=todayIso();
+  const byDay={};S.projects.forEach(p=>{if(p.launchDate)(byDay[p.launchDate]=byDay[p.launchDate]||[]).push(p)});
+  let cells='';
+  for(let i=0;i<weeks*7;i++){
+    const d=new Date(y,m,1-lead+i),iso=d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+    const ev=(byDay[iso]||[]).map(p=>`<button class="cev f-${esc(p.format)} ${active(p)?'':'dn'}" data-open="${esc(p.id)}" title="${esc(p.name)}${who(p)?' · '+esc(who(p)):''}"><i></i><span>${esc(p.name)}</span></button>`).join('');
+    cells+=`<div class="cd ${d.getMonth()===m?'':'out'} ${iso===today?'today':''}"><b>${d.getDate()}</b>${ev}</div>`;
+  }
+  const ym=y+'-'+pad(m+1);
+  const list=S.projects.filter(p=>(p.launchDate||'').slice(0,7)===ym).sort((a,b)=>a.launchDate<b.launchDate?-1:1);
+  const title=first.toLocaleDateString('cs-CZ',{month:'long',year:'numeric'});
+  return topbar('Kalendář')+`<div class="card"><div class="calbar"><h2 class="caltitle">${esc(title)}</h2>
+   <button class="btn ghost" data-cal="prev" aria-label="Předchozí měsíc">‹</button><button class="btn ghost" data-cal="today">Dnes</button><button class="btn ghost" data-cal="next" aria-label="Další měsíc">›</button></div>
+   <div class="legend">${FORMATS.map(f=>`<span class="f-${f.k}"><i></i>${f.pl}</span>`).join('')}</div>
+   <div class="cal">${['Po','Út','St','Čt','Pá','So','Ne'].map(w=>`<div class="cwd">${w}</div>`).join('')}${cells}</div>
+   <div class="agenda">${list.map(launchRow).join('')}</div></div>`;
+}
+function emptyBox(a,b){return `<div class="empty"><b>${esc(a)}</b>${esc(b)}</div>`}
+function match(p){const q=S.q.trim().toLowerCase();return !q||(p.name||'').toLowerCase().includes(q)||who(p).toLowerCase().includes(q)}
+function pcard(p){
+  const url=/^https?:\/\//i.test(p.driveUrl||'')?p.driveUrl:'';
+  const n=stepOf(p),hideFmt=FORMATS.some(f=>f.k===S.view);
+  const sub=[hideFmt?'':`<span class="fw">${esc(fmtOf(p.format).s)}</span>`,who(p)?esc(who(p)):'',hideFmt&&p.launchDate?launchTxt(p):''].filter(Boolean).join(' · ');
+  return `<div class="task lrow f-${esc(p.format)}" data-open="${esc(p.id)}">${hideFmt?`<div class="ico">${ic(n>=7?'chk':SI[n])}</div>`:`<div class="ico day" title="${p.launchDate?esc(fmtDate(p.launchDate)):'Bez data spuštění'}">${p.launchDate?+p.launchDate.slice(8,10)+'.':'–'}</div>`}
+   <div style="min-width:0" role="button" tabindex="0" data-open="${esc(p.id)}"><div class="t">${esc(nameTxt(p))}${p.garant?` <span class="tag gar" title="Garant">${esc(p.garant)}</span>`:''}</div><div class="s">${sub||'&nbsp;'}</div></div>
+   <div class="lmeta">${url?`<a class="pc-i disk" href="${esc(url)}" target="_blank" rel="noopener" title="Složka na Disku">${ic('link')}Disk</a>`:'<span class="pc-i disk"></span>'}<span class="pc-i cost" title="Celkové náklady">${ic('fin')}${czk(total(p))}</span></div>
+   ${stepTag(p)}</div>`;
+}
+function sortLaunch(list){
+  const t=todayIso(),up=list.filter(p=>p.launchDate&&p.launchDate>=t).sort((a,b)=>a.launchDate<b.launchDate?-1:1),
+    none=list.filter(p=>!p.launchDate),past=list.filter(p=>p.launchDate&&p.launchDate<t).sort((a,b)=>a.launchDate<b.launchDate?1:-1);
+  return [...up,...none,...past];
+}
+function byMonth(list){
+  const now=todayIso().slice(0,7),g=new Map();
+  list.forEach(p=>{const k=p.launchDate?p.launchDate.slice(0,7):'none';if(!g.has(k))g.set(k,[]);g.get(k).push(p)});
+  const keys=[...g.keys()],fut=keys.filter(k=>k!=='none'&&k>=now).sort(),past=keys.filter(k=>k!=='none'&&k<now).sort().reverse();
+  const order=[...fut,...(g.has('none')?['none']:[]),...past];
+  return order.map(k=>{
+    const t=k==='none'?'Bez data spuštění':new Date(k+'-01T00:00:00').toLocaleDateString('cs-CZ',{month:'long',year:'numeric'});
+    const rows=g.get(k).sort((a,b)=>(a.launchDate||'')<(b.launchDate||'')?-1:1);
+    return `<div class="pgrid"><div class="card-h" style="margin:14px 0 4px"><h2 class="caltitle">${esc(t)}</h2></div>${rows.map(pcard).join('')}</div>`}).join('<div style="height:18px"></div>');
+}
+function viewDrafts(){
+  let list=S.all.filter(p=>p.draft&&match(p));
+  if(S.garant)list=list.filter(p=>p.garant===S.garant);
+  return topbar('Návrhy')+`<div class="grid"><div class="col"><div>
+   <div class="chips"><span style="margin-left:auto;display:flex;gap:2px;flex-wrap:wrap">${['Marek','Lucie'].map(g=>`<button class="link" data-garant="${g}" aria-pressed="${S.garant===g}">${g}</button>`).join('')}<button class="link" data-garant-all aria-pressed="${!S.garant}">Všechny projekty</button></span></div>
+   ${list.length?`<div class="pgrid">${sortLaunch(list).map(pcard).join('')}</div>`:emptyBox(S.loaded?'Zatím žádné návrhy':'Načítám…',S.loaded?'U projektu zvol stav Návrh a objeví se tady.':'')}</div></div>${right()}</div>`;
+}
+function viewList(fmt){
+  let list=S.projects.filter(p=>(!fmt||p.format===fmt)&&match(p));
+  if(S.garant)list=list.filter(p=>p.garant===S.garant);
+  if(S.status==='active')list=list.filter(active);if(S.status==='done')list=list.filter(p=>!active(p));
+  const title=fmt?fmtOf(fmt).pl:'Projekty';
+  const chip=(grp,k,l,cur)=>`<button class="chip" data-${grp}="${k}" aria-pressed="${cur===k}">${l}</button>`;
+  return topbar(title)+`<div class="grid"><div class="col"><div>
+   <div class="chips">${[['all','Vše'],['active','Rozpracované'],['done','Spuštěné']].map(([k,l])=>chip('status',k,l,S.status)).join('')}
+   <span style="margin-left:auto;display:flex;gap:2px;flex-wrap:wrap">${['Marek','Lucie'].map(g=>`<button class="link" data-garant="${g}" aria-pressed="${S.garant===g}">${g}</button>`).join('')}<button class="link" data-garant-all aria-pressed="${!S.garant}">Všechny projekty</button></span></div>
+   ${list.length?(fmt?`<div class="pgrid">${sortLaunch(list).map(pcard).join('')}</div>`:byMonth(list)):emptyBox(S.loaded?'Nic nenalezeno':'Načítám…',S.loaded?'Zkus změnit filtr nebo přidej nový projekt.':'')}</div></div>${right()}</div>`;
+}
+function viewFin(){
+  const list=S.projects.filter(p=>match(p)&&(!S.finFmt||p.format===S.finFmt));
+  const sums=FORMATS.map(f=>[f,sumBy(p=>p.format===f.k)]);
+  const sum=(fn)=>list.reduce((a,p)=>a+fn(p),0);
+  return topbar('Finance')+`<div class="fin4"><button type="button" class="card f-all" data-finfmt="" aria-pressed="${!S.finFmt}"><span>Celkem</span><b>${czk(sums.reduce((a,[,v])=>a+v,0))}</b></button>${sums.map(([f,v])=>`<button type="button" class="card f-${f.k}" data-finfmt="${f.k}" aria-pressed="${S.finFmt===f.k}"><span>${esc(f.pl)}</span><b>${czk(v)}</b></button>`).join('')}</div>
+  <div class="card"><div class="card-h"><h2>Náklady na content</h2>
+   <div class="rate"><label for="rate" class="hint">Kurz 1 EUR =</label><input id="rate" type="number" min="1" step="0.01" value="${esc(S.rate)}" ${S.canWrite?'':'disabled'}><span class="hint">Kč</span></div></div>
+   <div class="tablewrap"><table><thead><tr><th>Projekt</th><th>Formát</th><th>Lektor</th><th class="n">Odměna lektora</th><th class="n">Provize</th><th>PO lektora</th><th class="n">Odměna studio</th><th>PO studio</th><th class="n">Celkem v Kč</th></tr></thead>
+   <tbody>${list.map(p=>`<tr class="click" data-open="${esc(p.id)}"><td>${esc(p.name)}</td><td>${esc(fmtOf(p.format).s)}</td><td>${esc(who(p))}</td>
+     <td class="n">${nf.format(p.lecturerFee||0)} ${esc(p.lecturerCur||'Kč')}</td><td class="n">${p.commission?esc(p.commission)+' %':'–'}</td><td>${esc(p.lecturerPO||'–')}</td>
+     <td class="n">${nf.format(p.studioFee||0)} ${esc(p.studioCur||'Kč')}</td><td>${esc(p.studioPO||'–')}</td><td class="n">${czk(total(p))}</td></tr>`).join('')}</tbody>
+   <tfoot><tr><td colspan="8">Celkem (${list.length})</td><td class="n">${czk(sum(total))}</td></tr></tfoot></table></div>
+   ${list.length?'':emptyBox('Zatím žádné náklady','Přidej projekt a objeví se tu jeho odměny.')}</div>`;
+}
+
+function render(){
+  renderSide();
+  const m=document.getElementById('main');
+  const keep=document.activeElement&&document.activeElement.id==='q'?document.activeElement.selectionStart:null;
+  const v=S.view;
+  m.innerHTML=v==='dash'?viewDash():v==='fin'?viewFin():v==='cal'?viewCal():v==='draft'?viewDrafts():v==='proj'?viewList(null):viewList(v);
+  if(keep!==null){const q=document.getElementById('q');q.focus();q.setSelectionRange(keep,keep)}
+}
+
+/* ---------- modal ---------- */
+function openModal(id){
+  const p=id?S.all.find(x=>x.id===id):null;
+  S.modal={id:id||null,manual:!!(p&&p.totalManual),steps:p?stepOf(p):0,draft:!!(p&&p.draft),fmt:p?p.format:(S.view&&FORMATS.some(f=>f.k===S.view)?S.view:'kurz')};
+  S.confirmDel=false;
+  const d=p||{format:S.view&&FORMATS.some(f=>f.k===S.view)?S.view:'kurz',lecturerCur:'CZK',studioCur:'CZK'};
+  const cur=(n,v)=>`<select id="${n}" aria-label="Měna"><option value="CZK" ${v!=='EUR'?'selected':''}>Kč</option><option value="EUR" ${v==='EUR'?'selected':''}>EUR</option></select>`;
+  const inp=(id,l,v,t='text',x='')=>`<label for="${id}">${l}<input id="${id}" type="${t}" value="${esc(v??'')}" ${x}></label>`;
+  document.getElementById('modal').innerHTML=`<div class="ov" id="ov"><form class="modal" id="pf" role="dialog" aria-label="Projekt">
+   <div class="mh"><h2>${p?'Upravit projekt':'Přidat nový projekt'}</h2><div class="mb">
+    <button type="button" class="btn ghost" id="cancel">Zrušit</button>
+    <button type="submit" class="btn pri" ${S.canWrite?'':'disabled'}>${p?'Uložit':'Přidat projekt'}</button></div></div><div class="f">
+    <div class="full" style="text-align:center"><div class="steppick" id="steppick" role="group" aria-label="Aktuální krok"></div></div>
+    <label for="f_format">Formát<select id="f_format">${FORMATS.map(f=>`<option value="${f.k}" ${d.format===f.k?'selected':''}>${f.s}</option>`).join('')}</select></label>
+    ${inp('f_name','Název',d.name,'text','required')}
+    <div class="swcell"><div id="lc_lec" ${d.format==='serie'?'hidden':''}>${inp('f_lecturer','Lektor',d.lecturer)}</div>
+     <div id="lc_ser" ${d.format==='serie'?'':'hidden'}><label for="f_stype">Druh série<select id="f_stype"><option value="">Nevybráno</option>${['Krátká','Dlouhá'].map(t=>`<option ${d.serieType===t?'selected':''}>${t}</option>`).join('')}</select></label></div></div>
+    ${inp('f_launch','Datum spuštění',d.launchDate,'date')}
+    <label for="f_garant">Garant<select id="f_garant"><option value="">Nevybráno</option>${['Marek','Lucie'].map(g=>`<option ${d.garant===g?'selected':''}>${g}</option>`).join('')}</select></label>
+    ${inp('f_drive','Odkaz na složku disku',d.driveUrl,'url','placeholder="https://drive.google.com/…"')}
+    <label for="f_lfee">Odměna lektora<div class="pair"><input id="f_lfee" type="number" min="0" step="any" value="${esc(d.lecturerFee??'')}">${cur('f_lcur',d.lecturerCur)}</div></label>
+    ${inp('f_lpo','Číslo NO lektora',d.lecturerPO)}
+    <div class="pair2"><label for="f_comm">Provize v %<select id="f_comm" class="narrow"><option value=""></option>${[...new Set([5,10,20,d.commission].filter(v=>v!=null&&v!==''&&+v>0))].sort((a,b)=>a-b).map(v=>`<option value="${v}" ${+d.commission===+v?'selected':''}>${v}</option>`).join('')}</select></label>
+     <label for="f_ml" id="lc_ml" ${d.format==='mikrokurz'?'':'hidden'}>Počet mikrolekcí<input id="f_ml" type="number" min="0" step="1" value="${esc(d.microLessons??'')}"></label></div>
+    <label for="f_sfee">Odměna studio<div class="pair"><input id="f_sfee" type="number" min="0" step="any" value="${esc(d.studioFee??'')}">${cur('f_scur',d.studioCur)}</div></label>
+    ${inp('f_spo','Číslo NO studio',d.studioPO)}
+    <label for="f_total">Celkové náklady v Kč<input id="f_total" type="number" min="0" step="any" value="${p?esc(Math.round(total(p))):''}"><span class="hint" id="f_hint"></span></label>
+    <label for="f_note" class="full">Poznámka<textarea id="f_note" rows="5" placeholder="Detaily, domluvy, termíny, odkazy…">${esc(d.note||'')}</textarea></label>
+   </div>${p&&S.canWrite?'<div class="acts"><button type="button" class="btn danger sp" id="del">Smazat projekt</button></div>':''}</form></div>`;
+  drawSteps();updTotal();
+  document.getElementById('f_name').focus();
+}
+function drawSteps(){
+  const n=S.modal.steps;
+  const wb=(document.getElementById('f_format')||{}).value==='webinar'||(!document.getElementById('f_format')&&S.modal.fmt==='webinar');
+  const short=wb?['Lektor','Osnova','Příprava','Vysílání','Postprodukce','Kontrola','Spuštění','Hotovo']:['Lektor','Osnova','Scénář','Natáčení','Postprodukce','Kontrola','Spuštění','Hotovo'],full=[...(wb?WSTEPS:STEPS),'Hotovo'];
+  const dr=S.modal.draft;
+  document.getElementById('steppick').innerHTML=`<button type="button" data-step="draft" aria-pressed="${!!dr}">Návrh</button>`+short.map((l,i)=>`<button type="button" data-step="${i}" title="${esc(full[i])}" aria-pressed="${!dr&&i===n}">${l}</button>`).join('');
+}
+function calc(){
+  const g=id=>document.getElementById(id).value;
+  return toCzk(g('f_lfee'),g('f_lcur'))+toCzk(g('f_sfee'),g('f_scur'));
+}
+function updTotal(){
+  if(!S.modal)return;
+  const t=document.getElementById('f_total');
+  if(!S.modal.manual)t.value=Math.round(calc())||'';
+  document.getElementById('f_hint').textContent=S.modal.manual?'Ručně zadaná hodnota. Smaž pole pro automatický součet.':'Součet odměn, EUR přepočteno kurzem '+S.rate+' Kč.';
+}
+function closeModal(){S.modal=null;document.getElementById('modal').innerHTML=''}
+async function saveModal(){
+  const g=id=>document.getElementById(id).value.trim();
+  const num=id=>{const v=g(id);return v===''?null:+v};
+  const manual=S.modal.manual&&g('f_total')!=='';
+  const old=S.all.find(x=>x.id===S.modal.id);
+  const data={format:g('f_format'),name:g('f_name'),lecturer:g('f_lecturer'),serieType:g('f_stype'),microLessons:g('f_format')==='mikrokurz'?num('f_ml'):null,driveUrl:g('f_drive'),
+    lecturerFee:num('f_lfee')||0,lecturerCur:g('f_lcur'),commission:num('f_comm'),lecturerPO:g('f_lpo'),
+    studioFee:num('f_sfee')||0,studioCur:g('f_scur'),studioPO:g('f_spo'),
+    totalCzk:manual?+g('f_total'):Math.round(calc()),totalManual:!!manual,stepsDone:S.modal.steps,draft:!!S.modal.draft,
+    note:document.getElementById('f_note').value,launchDate:g('f_launch'),garant:g('f_garant'),
+    createdAt:old?.createdAt||Date.now()};
+  if(!data.name)return;
+  try{
+    const ref=S.modal.id?S.db.collection('projects').doc(S.modal.id):S.db.collection('projects').doc();
+    await ref.set(data);
+    closeModal();
+  }catch(e){alert_(e)}
+}
+function alert_(e){
+  const f=document.querySelector('#pf .acts');
+  if(f&&!document.getElementById('err'))f.insertAdjacentHTML('beforebegin','<div id="err" class="hint" style="color:var(--bad);margin-top:12px">Uložení se nepodařilo ('+esc(e&&e.code||'chyba')+'). Zkus to znovu.</div>');
+}
+
+/* ---------- events ---------- */
+document.addEventListener('click',async e=>{
+  if(e.target.closest('a.disk'))return;
+  if(e.target.closest('[data-garant-all]')){S.garant='';render();return}
+  const gb=e.target.closest('[data-garant]');
+  if(gb){S.garant=S.garant===gb.dataset.garant?'':gb.dataset.garant;render();return}
+  const t=e.target.closest('[data-finfmt],[data-cal],[data-go],[data-add],[data-open],[data-adv],[data-status],[data-fmt],[data-step],#del,#cancel,#ov');
+  if(!t)return;
+  if(t.id==='ov'){if(e.target.id==='ov')closeModal();return}
+  if(t.id==='cancel'){closeModal();return}
+  if(t.id==='del'){
+    if(!S.confirmDel){S.confirmDel=true;t.textContent='Opravdu smazat? Klikni znovu';return}
+    try{await S.db.collection('projects').doc(S.modal.id).delete();closeModal()}catch(err){alert_(err)}return}
+  if(t.dataset.finfmt!==undefined){S.finFmt=S.finFmt===t.dataset.finfmt?'':t.dataset.finfmt;render();return}
+  if(t.dataset.cal){
+    const now=new Date(),k=t.dataset.cal;
+    const d=k==='today'?new Date(now.getFullYear(),now.getMonth(),1):new Date(S.calY,S.calM+(k==='next'?1:-1),1);
+    S.calY=d.getFullYear();S.calM=d.getMonth();render();return}
+  if(t.dataset.go){S.view=t.dataset.go;S.q='';render();window.scrollTo(0,0)}
+  else if(t.hasAttribute('data-add'))openModal();
+  else if(t.dataset.open)openModal(t.dataset.open);
+  else if(t.dataset.adv){const p=S.all.find(x=>x.id===t.dataset.adv);if(p&&S.canWrite){t.disabled=true;try{await S.db.collection('projects').doc(p.id).update({stepsDone:Math.min(stepOf(p)+1,7)})}catch(err){t.disabled=false}}}
+  else if(t.dataset.status){S.status=t.dataset.status;render()}
+  else if(t.dataset.fmt){S.fmt=t.dataset.fmt;render()}
+  else if(t.dataset.step!==undefined){if(t.dataset.step==='draft'){S.modal.draft=true}else{S.modal.draft=false;S.modal.steps=+t.dataset.step}drawSteps()}
+});
+document.addEventListener('submit',e=>{if(e.target.id==='pf'){e.preventDefault();saveModal()}});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&S.modal)closeModal();
+  if((e.key==='Enter'||e.key===' ')&&e.target.getAttribute&&e.target.getAttribute('role')==='button'&&e.target.dataset.open){e.preventDefault();openModal(e.target.dataset.open)}
+});
+document.addEventListener('input',e=>{
+  const id=e.target.id;
+  if(id==='f_format'){drawSteps();document.getElementById('lc_ml').hidden=e.target.value!=='mikrokurz';const sr=e.target.value==='serie';document.getElementById('lc_lec').hidden=sr;document.getElementById('lc_ser').hidden=!sr}
+  if(id==='q'){S.q=e.target.value;if(!['proj','fin','draft'].includes(S.view)&&!FORMATS.some(f=>f.k===S.view)){S.view='proj'}render()}
+  else if(id==='f_total'){S.modal.manual=e.target.value!=='';updTotal()}
+  else if(['f_lfee','f_lcur','f_sfee','f_scur'].includes(id))updTotal();
+});
+let rateT;
+document.addEventListener('change',e=>{
+  if(e.target.id==='rate'){const v=+e.target.value;if(v>0&&S.db){clearTimeout(rateT);rateT=setTimeout(()=>S.db.doc('settings/main').set({eur:v}).catch(()=>{}),300)}}
+});
+
+/* ---------- data ---------- */
+(async()=>{
+  render();
+  const [db,user]=await Promise.all([claude.use('db'),claude.use('user')]);
+  if(!db){S.loaded=true;render();return}
+  S.db=db;
+  try{const w=user&&await user.can('data.write');if(w===false)S.canWrite=false}catch(_){}
+  db.doc('settings/main').onSnapshot(s=>{const d=s.data();if(d&&d.eur>0){S.rate=d.eur;if(!S.modal)render()}},()=>{});
+  db.collection('projects').orderBy('createdAt','desc').onSnapshot(s=>{
+    S.all=s.docs.map(d=>({id:d.id,...d.data()}));S.projects=S.all.filter(p=>!p.draft);S.loaded=true;
+    if(!S.modal)render();else renderSide();
+  },()=>{S.loaded=true;render()});
+})();
+</script>
+
+</body></html>
