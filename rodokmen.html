@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rodokmen Mičienkových</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+  .rod{--display:'Segoe UI',system-ui,sans-serif;--mono:ui-monospace,Consolas,monospace;
+    --a:var(--primary-dark);--a-bg:#eef2ff;--b:#92400e;--b-bg:#fff7ed;--line:#9ca3af;--card:var(--white);--muted:var(--text-light)}
+  .rod .container{max-width:1200px;margin:0 auto;padding:3rem 1.5rem}
+  .rod h1{font-size:2rem;margin-bottom:.5rem}
+  .rod .lead{color:var(--text-light);margin-bottom:1rem}
+  
+.tree-wrap{overflow-x:auto;padding:1rem 0 2rem}
+.tree,.tree ul{list-style:none;margin:0;padding:0;display:flex;justify-content:center;width:max-content;min-width:100%}
+.tree{margin:0 auto}
+.tree li{position:relative;display:flex;flex-direction:column-reverse;align-items:center;padding:0 .5rem}
+.tree li>ul{padding-bottom:1.75rem;position:relative}
+.tree li>ul::after{content:"";position:absolute;left:50%;bottom:0;height:1.75rem;border-left:1.5px solid var(--line)}
+.tree li>ul>li{padding-bottom:1.75rem}
+.tree li>ul>li::after{content:"";position:absolute;left:50%;bottom:0;height:1.75rem;border-left:1.5px solid var(--line)}
+.tree li>ul>li::before{content:"";position:absolute;bottom:0;left:0;right:0;border-top:1.5px solid var(--line)}
+.tree li>ul>li:first-child::before{left:50%}
+.tree li>ul>li:last-child::before{right:50%}
+.tree li>ul>li:only-child::before{display:none}
+.couple{display:flex;flex-direction:column;width:15.5rem;border:1.5px solid var(--line);border-radius:6px;background:var(--card);overflow:hidden}
+.p{padding:.65rem .8rem;display:flex;flex-direction:column;gap:.1rem;min-width:0}
+.p b{font-family:var(--display);font-size:1.02rem;font-weight:600;line-height:1.25;overflow-wrap:anywhere}
+.p .mn{font-family:var(--mono);font-size:.74rem;letter-spacing:.02em}
+.p small{font-family:var(--mono);font-size:.72rem;line-height:1.4;color:var(--muted)}
+.p.a{background:var(--a-bg)} .p.a b,.p.a .mn{color:var(--a)}
+.p.b{background:var(--b-bg)} .p.b b,.p.b .mn{color:var(--b)}
+.mar{height:1.5px;background:var(--line)}
+.couple.kids{border-style:dashed;background:transparent}
+.p.kid b{color:var(--muted);font-weight:500}
+.legend{display:flex;flex-wrap:wrap;gap:.5rem 1.25rem;font-family:var(--mono);font-size:.78rem;color:var(--muted)}
+.legend i{display:inline-block;width:.8rem;height:.8rem;border-radius:2px;margin-right:.4rem;vertical-align:-1px}
+.legend .la{background:var(--a)} .legend .lb{background:var(--b)}
+.docs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:1.25rem 2rem;margin-top:1rem}
+.docs h3{font-family:var(--display);font-size:1.1rem;margin-bottom:.35rem}
+.docs dl{display:grid;grid-template-columns:auto 1fr;gap:.2rem .9rem;font-size:.9rem}
+.docs dt{font-family:var(--mono);font-size:.74rem;color:var(--muted);padding-top:.15rem}
+.docs dd{margin:0;min-width:0}
+.src{font-family:var(--mono);font-size:.74rem;color:var(--muted);margin-top:1.5rem}
+
+  </style>
+</head>
+<body>
+  <header><nav><a class="logo" href="index.html" style="text-decoration:none">Seduo</a></nav></header>
+  <main class="rod"><div class="container">
+    <h1>Rodokmen Mičienkových</h1>
+    <p class="lead">Rodiče: Milan Mičienka (1943) a Miluše roz. Hubáčková (1946). Strom jde o dvě generace zpět.</p>
+    <div class="legend"><span><i class="la"></i>rodina Mičienkových a Voseckých</span><span><i class="lb"></i>rodina Hubáčkových a Macháčkových</span></div>
+    <div class="tree-wrap"><ul class="tree"><li><div class="couple kids"><div class="p kid"><b>Vy a sourozenci</b><small>zatím nedoplněno</small></div></div><ul><li><div class="couple"><div class="p a"><b>Milan Mičienka</b><small>* 9. 9. 1943, Poříčany 94 (o. Nymburk)</small><small>strojní zámečník</small><small>Praha 9-Kyje, U školy 137</small></div><div class="mar" aria-hidden="true"></div><div class="p b"><b>Miluše Mičienková</b><span class="mn">roz. Hubáčková</span><small>* 23. 2. 1946, Heřmanův Městec (o. Chrudim)</small><small>úřednice</small><small>Heřmanův Městec č. p. 475</small></div></div><ul><li><div class="couple"><div class="p a"><b>Ignác Mičienka</b><small>* 22. 6. 1907, Kolárovice (o. Žilina)</small><small>hřebenář</small><small>Kyje u Prahy 370</small></div><div class="mar" aria-hidden="true"></div><div class="p a"><b>Emilie Mičienková</b><span class="mn">roz. Vosecká</span><small>* 11. 11. 1914, Poříčany (o. Nymburk)</small><small>kuchařka</small></div></div><ul><li><div class="couple"><div class="p a"><b>Ignác Mičienka</b></div><div class="mar" aria-hidden="true"></div><div class="p a"><b>Karolina</b><span class="mn">roz. Klacková</span></div></div></li><li><div class="couple"><div class="p a"><b>Jan Vosecký</b></div><div class="mar" aria-hidden="true"></div><div class="p a"><b>Vilemína</b><span class="mn">roz. Netschová</span></div></div></li></ul></li><li><div class="couple"><div class="p b"><b>František Hubáček</b><small>* 23. 9. 1924, Heřmanův Městec</small><small>strojní zámečník, později úředník</small><small>Heřmanův Městec č. p. 475</small></div><div class="mar" aria-hidden="true"></div><div class="p b"><b>Anna Hubáčková</b><span class="mn">roz. Macháčková</span><small>* 5. 6. 1924, Heřmanův Městec</small><small>v domácnosti</small></div></div><ul><li><div class="couple"><div class="p b"><b>František Hubáček</b></div><div class="mar" aria-hidden="true"></div><div class="p b"><b>Anna</b><span class="mn">roz. Severová</span></div></div></li><li><div class="couple"><div class="p b"><b>Josef Macháček</b></div><div class="mar" aria-hidden="true"></div><div class="p b"><b>Anna</b><span class="mn">roz. Remsová</span></div></div></li></ul></li></ul></li></ul></li></ul></div>
+    
+<div class="docs">
+ <section><h3>Oddací list</h3><dl>
+  <dt>Sňatek</dt><dd>24. 4. 1969, ONV Praha 8</dd>
+  <dt>Svědci</dt><dd>Jiřina Paulusová (prodavačka, Heřmanův Městec 191), Josef Hermann (zámečník, Praha 9-Kyje 571)</dd>
+  <dt>Příjmení</dt><dd>společné Mičienka-Mičienková</dd>
+  <dt>Matrika</dt><dd>obvodní matrika Praha 8, svazek 26, rok 1969, strana 10, pořadové číslo 275</dd>
+  <dt>Vydán</dt><dd>12. 5. 1969 v Praze</dd></dl></section>
+ <section><h3>Rodný list Milana</h3><dl>
+  <dt>Matrika</dt><dd>Poříčany, ročník 1943, strana 191</dd>
+  <dt>Opis</dt><dd>21. 8. 1980, MěNV Sadská</dd></dl>
+  <h3 style="margin-top:1rem">Rodný list Miluše</h3><dl>
+  <dt>Vydán</dt><dd>6. 2. 1969, Heřmanův Městec</dd></dl></section>
+</div>
+<p class="src">Zdroj: rodné listy Milana Mičienky a Miluše Hubáčkové a oddací list z roku 1969. U prarodičů rodičů jsou známa jen jména.</p>
+
+  </div></main>
+</body>
+</html>
